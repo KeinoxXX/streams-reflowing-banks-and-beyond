@@ -1,0 +1,25 @@
+{
+  "biomes": [
+    "regions_unexplored:chalk_cliffs",
+    "natures_spirit:white_cliffs"
+  ],
+  "bed": {
+    "block": [
+      "streamsreflowing:chameleon",
+      "minecraft:calcite",
+      "minecraft:gravel"
+    ],
+    "pattern": "blobs"
+  },
+  "waterline": {
+    "block": [
+      "streamsreflowing:chameleon",
+      "minecraft:calcite"
+    ],
+    "reach": 12,
+    "pattern": "blobs"
+  },
+  "bank": {
+    "block": "streamsreflowing:chameleon"
+  }
+}

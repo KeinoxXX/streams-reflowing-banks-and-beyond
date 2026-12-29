@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "biomesoplenty:volcano", "required": false },
+    { "id": "biomesoplenty:wasteland", "required": false },
+    { "id": "biomesoplenty:wintry_origin_valley", "required": false },
+    { "id": "#yungscavebiomes:cave_biomes", "required": false },
+    { "id": "alexscaves:toxic_caves", "required": false },
+    { "id": "alexscaves:magnetic_caves", "required": false },
+    { "id": "alexscaves:forlorn_hollows", "required": false },
+    { "id": "alexscaves:candy_cavity", "required": false },
+    { "id": "regions_unexplored:gravel_beach", "required": false },
+    { "id": "regions_unexplored:icy_heights", "required": false },
+    { "id": "regions_unexplored:frozen_tundra", "required": false },
+    { "id": "natures_spirit:pink_sandy_river", "required": false },
+    { "id": "natures_spirit:sandy_river", "required": false },
+    { "id": "natures_spirit:red_sandy_river", "required": false },
+    { "id": "natures_spirit:dunes_river", "required": false },
+    { "id": "natures_spirit:scorched_dunes", "required": false }
+  ]
+}

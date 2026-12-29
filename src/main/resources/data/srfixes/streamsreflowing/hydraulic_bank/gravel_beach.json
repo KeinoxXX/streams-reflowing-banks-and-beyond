@@ -1,0 +1,23 @@
+{
+  "biomes": [
+    "regions_unexplored:gravel_beach"
+  ],
+  "surface": "streamsreflowing:surface",
+  "subsurface": "streamsreflowing:chameleon",
+  "sediment": [
+    {
+      "block": "minecraft:gravel",
+      "weight": 5
+    },
+    {
+      "block": "streamsreflowing:surface",
+      "weight": 2
+    },
+    {
+      "block": "minecraft:stone",
+      "weight": 1
+    }
+  ],
+  "sediment_cover": 0.72,
+  "mobility": 0.55
+}

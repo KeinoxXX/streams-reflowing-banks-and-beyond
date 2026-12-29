@@ -1,0 +1,21 @@
+{
+  "biomes": [
+    "regions_unexplored:gravel_beach"
+  ],
+  "bed": {
+    "block": [
+      "minecraft:gravel",
+      "minecraft:gravel",
+      "minecraft:stone"
+    ],
+    "pattern": "blobs"
+  },
+  "waterline": {
+    "block": "minecraft:gravel",
+    "reach": 12,
+    "pattern": "blobs"
+  },
+  "bank": {
+    "block": "streamsreflowing:chameleon"
+  }
+}

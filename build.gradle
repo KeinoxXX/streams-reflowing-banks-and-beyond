@@ -1,0 +1,138 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.gradle.userdev' version '7.1.38'
+}
+
+group = 'dev.keinox'
+version = '1.0.0'
+base.archivesName = 'streams-reflowing-banks-and-beyond-1.21.1-neoforge'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// Compile with API 16. Older installations must only load the Core bundled with their own Streams build.
+def compilePre = '358'
+def mods = new groovy.json.JsonSlurper().parse(file('mods.json'))
+def streams = mods.remove('streams')
+def streamsPre = providers.gradleProperty('streamsPre').getOrElse(compilePre)
+if (!streams.containsKey(streamsPre)) {
+    throw new GradleException("Unknown -PstreamsPre=${streamsPre}. Available test builds: ${streams.keySet()}")
+}
+mods.streams = streams[streamsPre]
+
+def withBop = providers.gradleProperty('bop').isPresent()
+def withWda = providers.gradleProperty('wda').isPresent()
+def withRegions = providers.gradleProperty('regions').isPresent()
+def withNature = providers.gradleProperty('nature').isPresent()
+def enabled = { name ->
+    switch (name) {
+        case 'streams': return true
+        case 'wda': return withWda
+        case 'regions-unexplored': return withRegions
+        case 'natures-spirit': return withNature
+        case 'lithostitched': return withNature || withRegions
+        case ['biomes-o-plenty', 'terrablender', 'glitchcore']: return withBop
+        default: throw new GradleException("Unknown test dependency: $name")
+    }
+}
+def profileTest = providers.gradleProperty('profileTest').isPresent()
+def terrain = providers.gradleProperty('terrain').isPresent()
+def gameTests = gradle.startParameter.taskNames.any { it.toLowerCase().contains("gametestserver") }
+if (gameTests) {
+    if (terrain) sourceSets.main.resources.srcDir('src/terrain/resources')
+    sourceSets.main.java.srcDir('src/gametest/java')
+    sourceSets.main.resources.srcDir('src/gametest/resources')
+}
+
+runs {
+    configureEach {
+        workingDirectory project.layout.projectDirectory.dir('run').dir(name + '-pre' + streamsPre + (withBop ? '-bop' : '') + (withWda ? '-wda' : '') +
+                (withRegions ? '-regions' : '') + (withNature ? '-nature' : '') +
+                (terrain ? '-terrain' : '') + (profileTest ? '-profile' : ''))
+        modSource project.sourceSets.main
+        systemProperty 'forge.logging.console.level', 'info'
+        jvmArgument '-Xmx4G'
+        jvmArgument '-XX:ActiveProcessorCount=6'
+    }
+    client {}
+    server { argument '--nogui' }
+    gameTestServer {
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'srfixes'
+        systemProperty 'srfixes.streamsPre', streamsPre
+        systemProperty 'srfixes.standalone', String.valueOf(!(withBop || withWda || withRegions || withNature || profileTest))
+        systemProperty 'srfixes.terrain', String.valueOf(terrain)
+        systemProperty 'srfixes.testWda', String.valueOf(withWda)
+        systemProperty 'srfixes.testBop', String.valueOf(withBop)
+        systemProperty 'srfixes.testRegions', String.valueOf(withRegions)
+        systemProperty 'srfixes.testNature', String.valueOf(withNature)
+        systemProperty 'srfixes.profile', String.valueOf(profileTest)
+    }
+}
+
+// Resolve the official mods separately. No dependency classes are shipped in the add-on.
+def localFile = { entry -> file(".local/${entry.url.tokenize('/').last()}") }
+def fetchMods = tasks.register('fetchMods') {
+    inputs.file 'mods.json'
+    doLast {
+        def dependencies = mods.findAll { name, entry -> enabled(name) }.values().toList()
+        if (streamsPre != compilePre) dependencies.add(streams[compilePre])
+        dependencies.each { entry ->
+            def jar = localFile(entry)
+            def digest = { f -> java.security.MessageDigest.getInstance("SHA-512").digest(f.bytes).encodeHex().toString() }
+            if (jar.isFile() && digest(jar) == entry.sha512) return
+            if (gradle.startParameter.offline) throw new GradleException("Missing or damaged ${jar}, run fetchMods online")
+            jar.parentFile.mkdirs()
+            def temp = new File(temporaryDir, jar.name)
+            new URI(entry.url).toURL().withInputStream { stream -> temp.withOutputStream { it << stream } }
+            if (digest(temp) != entry.sha512) throw new GradleException("Checksum mismatch for ${jar.name}")
+            java.nio.file.Files.move(temp.toPath(), jar.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        }
+    }
+}
+
+def extractCore = tasks.register('extractCore', Copy) {
+    dependsOn fetchMods
+    from({zipTree(localFile(streams[compilePre]))}) {
+        include 'META-INF/jarjar/ReflowingCore-*.jar'
+        eachFile { it.path = 'reflowing-core.jar' }
+        includeEmptyDirs = false
+    }
+    into layout.buildDirectory.dir('compile-api')
+}
+
+dependencies {
+    implementation "net.neoforged:neoforge:${providers.gradleProperty('neoVersion').getOrElse('21.1.268')}"
+    compileOnly files(layout.buildDirectory.file('compile-api/reflowing-core.jar')).builtBy(extractCore)
+    mods.each { k, v ->
+        if (enabled(k)) runtimeOnly files(localFile(v)).builtBy(fetchMods)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('processResources') {
+    includeEmptyDirs = false
+    def addonVersion = project.version.toString()
+    inputs.property('modVersion', addonVersion)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(modVersion: addonVersion)
+    }
+}
+tasks.named('jar') {
+    includeEmptyDirs = false
+    from('LICENSE') { into 'META-INF' }
+    from('docs/LICENSE.ru.md') { into 'META-INF/docs' }
+    exclude '**/*Tests*.class', 'data/minecraft/worldgen/world_preset/flat.json', 'data/srfixes/structure/test_*.nbt'
+    reproducibleFileOrder = true
+    preserveFileTimestamps = false
+}
+
+// The NeoForge launcher can exit with status 0 even if a mod failed to load.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach { runTask ->
+    def started = 0L
+    doFirst { started = System.currentTimeMillis() }
+    doLast {
+        def log = new File(runTask.workingDir, 'logs/latest.log')
+        if (!log.isFile() || log.lastModified() < started ||
+                !(log.getText('UTF-8') =~ /All [1-9][0-9]* required tests passed/)) {
+            throw new GradleException("GameTest did not report a passing suite. Inspect $log")
+        }
+    }
+}

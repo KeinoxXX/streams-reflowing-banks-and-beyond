@@ -1,0 +1,24 @@
+{
+  "biomes": [
+    "natures_spirit:red_sandy_river",
+    "natures_spirit:red_beach"
+  ],
+  "surface": "streamsreflowing:surface",
+  "subsurface": "streamsreflowing:chameleon",
+  "sediment": [
+    {
+      "block": "minecraft:red_sand",
+      "weight": 5
+    },
+    {
+      "block": "streamsreflowing:surface",
+      "weight": 2
+    },
+    {
+      "block": "minecraft:red_sandstone",
+      "weight": 1
+    }
+  ],
+  "sediment_cover": 0.68,
+  "mobility": 0.44
+}

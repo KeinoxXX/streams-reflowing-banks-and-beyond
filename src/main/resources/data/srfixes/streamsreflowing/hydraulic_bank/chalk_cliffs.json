@@ -1,0 +1,24 @@
+{
+  "biomes": [
+    "regions_unexplored:chalk_cliffs",
+    "natures_spirit:white_cliffs"
+  ],
+  "surface": "streamsreflowing:surface",
+  "subsurface": "streamsreflowing:chameleon",
+  "sediment": [
+    {
+      "block": "streamsreflowing:surface",
+      "weight": 5
+    },
+    {
+      "block": "minecraft:calcite",
+      "weight": 2
+    },
+    {
+      "block": "minecraft:gravel",
+      "weight": 1
+    }
+  ],
+  "sediment_cover": 0.35,
+  "mobility": 0.68
+}

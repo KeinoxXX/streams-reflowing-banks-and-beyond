@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "biomesoplenty:old_growth_woodland", "required": false },
+    { "id": "biomesoplenty:origin_valley", "required": false }
+  ]
+}

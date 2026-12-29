@@ -1,0 +1,21 @@
+{
+  "biomes": [
+    "natures_spirit:red_sandy_river",
+    "natures_spirit:red_beach"
+  ],
+  "bed": {
+    "block": [
+      "minecraft:red_sand",
+      "minecraft:red_sandstone"
+    ],
+    "pattern": "blobs"
+  },
+  "waterline": {
+    "block": "minecraft:red_sand",
+    "reach": 12,
+    "pattern": "blobs"
+  },
+  "bank": {
+    "block": "streamsreflowing:chameleon"
+  }
+}

@@ -1,0 +1,66 @@
+name: Bug or mod conflict · English
+description: "Report a crash, unexpected behavior or compatibility problem in Streams Reflowing: Banks & Beyond."
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: What went wrong?
+      options:
+        - Crash or startup failure
+        - Compatibility with another mod
+        - Riverbanks, plants, caves or structures
+        - Currents or fishing
+        - Server settings or synchronization
+        - Waterfall foam or particles
+        - Performance
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: addon
+    attributes:
+      label: Banks & Beyond version
+      description: Check the NeoForge mod list or the version at the end of the JAR filename.
+      options:
+        - 1.0.0 Beta
+        - Other or unknown
+    validations:
+      required: true
+
+  - type: input
+    id: setup
+    attributes:
+      label: Game and mod versions
+      description: Include Minecraft, NeoForge, Streams Reflowing and any mod involved in the conflict.
+      placeholder: 1.21.1 · NeoForge 21.1.268 · Streams Reflowing 3.0.0-pre358
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce this?
+      description: Tell us what you did, what you expected and what happened. Include a screenshot if it helps.
+      placeholder: |
+        1. I joined a server and opened Reflowing → Fixes.
+        2. I disconnected and loaded a singleplayer world.
+        I expected my own settings to return, but…
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: World or server details
+      description: |
+        **World generation** – biome, hydraulic or classic mode, fresh or existing chunks. Only share a seed and coordinates from a test world you can make public.
+
+        **Multiplayer** – client and server add-on versions, which setting differed and when it changed.
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log excerpt
+      description: |
+        Paste the relevant lines from `logs/latest.log` or the crash report. **This issue is public.** Remove tokens, server addresses, usernames, private file paths and chat messages first.
+      render: text

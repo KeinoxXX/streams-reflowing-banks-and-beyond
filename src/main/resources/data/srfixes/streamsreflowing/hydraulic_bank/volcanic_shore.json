@@ -1,0 +1,24 @@
+{
+  "biomes": [
+    "biomesoplenty:volcano",
+    "biomesoplenty:volcanic_plains"
+  ],
+  "surface": "streamsreflowing:surface",
+  "subsurface": "streamsreflowing:chameleon",
+  "sediment": [
+    {
+      "block": "streamsreflowing:surface",
+      "weight": 4
+    },
+    {
+      "block": "minecraft:basalt",
+      "weight": 3
+    },
+    {
+      "block": "minecraft:blackstone",
+      "weight": 1
+    }
+  ],
+  "sediment_cover": 0.43,
+  "mobility": 0.72
+}

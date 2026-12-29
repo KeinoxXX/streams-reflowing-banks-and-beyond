@@ -1,0 +1,30 @@
+{
+  "biomes": [
+    "regions_unexplored:bayou",
+    "regions_unexplored:old_growth_bayou",
+    "regions_unexplored:muddy_river",
+    "regions_unexplored:fen",
+    "natures_spirit:marsh",
+    "natures_spirit:bamboo_wetlands"
+  ],
+  "bed": {
+    "block": [
+      "minecraft:mud",
+      "minecraft:clay",
+      "streamsreflowing:chameleon"
+    ],
+    "pattern": "blobs"
+  },
+  "waterline": {
+    "block": [
+      "minecraft:mud",
+      "streamsreflowing:chameleon",
+      "streamsreflowing:chameleon"
+    ],
+    "reach": 12,
+    "pattern": "blobs"
+  },
+  "bank": {
+    "block": "streamsreflowing:chameleon"
+  }
+}

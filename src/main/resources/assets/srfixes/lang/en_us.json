@@ -1,0 +1,11 @@
+{
+  "srfixes.tab": "Fixes",
+  "srfixes.fishing": "Lift catches out of currents",
+  "srfixes.fishing.desc": "Start a reeled-in catch above moving water if the path up is clear. On servers with sync enabled, the server controls this setting until you disconnect.",
+  "srfixes.enclosedPools": "Still water in enclosed pools",
+  "srfixes.enclosedPools.desc": "Stop horizontal currents in enclosed pools up to 5×5 and one block deep. Also affects Flow Wand currents. On servers with sync enabled, the server controls this setting until you disconnect.",
+  "srfixes.airships": "Keep airships intact",
+  "srfixes.airships.desc": "Keep high-flying Heavenly Rider, Challenger and Conqueror ships intact above streams in new chunks. On servers with sync enabled, the server controls this setting until you disconnect.",
+  "srfixes.foam": "Respect waterfall foam choice",
+  "srfixes.foam.desc": "Hide Streams Reflowing foam when partner particles alone or neither system is selected. This setting stays local."
+}

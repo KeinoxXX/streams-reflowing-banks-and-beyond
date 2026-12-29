@@ -1,0 +1,23 @@
+.gradle/
+.local/
+build/
+run/
+out/
+.idea/
+*.iml
+.DS_Store
+release/
+
+# Keep local files and mod binaries out of the repository
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.log
+.env
+.env.*
+.vscode/
+config/
+*.zip
+*.mrpack
+*.key
+*.pem
+*.p12

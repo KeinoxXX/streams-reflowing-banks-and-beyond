@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "dev.keinox.srfixes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["FishingCatchMixin", "EnclosedWaterMixin", "AirshipMixin"],
+  "client": ["FoamMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

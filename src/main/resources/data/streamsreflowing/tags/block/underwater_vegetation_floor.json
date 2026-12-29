@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "biomesoplenty:black_sand", "required": false },
+    { "id": "biomesoplenty:glowing_moss_block", "required": false },
+    { "id": "biomesoplenty:mossy_black_sand", "required": false },
+    { "id": "biomesoplenty:orange_sand", "required": false },
+    { "id": "biomesoplenty:origin_grass_block", "required": false },
+    { "id": "biomesoplenty:white_sand", "required": false },
+    { "id": "regions_unexplored:silt_dirt", "required": false },
+    { "id": "regions_unexplored:silt_coarse_dirt", "required": false },
+    { "id": "regions_unexplored:silt_mud", "required": false },
+    { "id": "regions_unexplored:peat_mud", "required": false },
+    { "id": "regions_unexplored:peat_dirt", "required": false },
+    { "id": "regions_unexplored:peat_coarse_dirt", "required": false },
+    { "id": "natures_spirit:pink_sand", "required": false },
+    { "id": "natures_spirit:sandy_soil", "required": false }
+  ]
+}

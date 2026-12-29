@@ -1,0 +1,87 @@
+Streams Reflowing: Banks & Beyond (srfixes)
+All Rights Reserved (ARR)
+
+These terms cover the add-on's original code, data, documentation and original
+artwork across all official versions.
+The rights holders reserve all rights except those expressly granted below.
+
+Icon and third-party artwork
+
+The patch icon (srfixes.png) is based on the Streams Reflowing icon with a
+bandage added. This add-on's ARR terms exclude the entire adapted icon,
+including copies in banners, project pages and release files.
+
+Streams Reflowing is by nicejohn. Its license identifies the copyright
+holder as © 2026 cbg.john and requires prior written permission to modify
+or reuse its artwork. The author gave permission to adapt and distribute
+the logo for this add-on. This permission applies only to the logo and
+does not imply endorsement. This license grants no rights to that artwork.
+See META-INF/LICENSE in the original Streams Reflowing JAR.
+https://modrinth.com/mod/streams-reflowing
+
+1. Playing and running servers
+
+You may download, install, configure and run the add-on free of charge in
+singleplayer, on a LAN and on private or public Minecraft servers. You may
+make the copies needed to install, run and back up those instances.
+
+2. Public and private modpacks
+
+You may include the unmodified add-on in public and private modpacks. Use
+Modrinth's dependency system or have the pack or its users obtain the JAR
+from an official download listed below. For example, a pack manifest may
+point to an official release. You may share links to those releases.
+
+Hosting your own copy or putting the JAR inside a pack archive that you
+distribute requires prior written permission, except where a platform
+permission described in section 5 already allows it.
+
+3. Studying the code and contributing
+
+You may inspect and clone the source, build it locally, and make and test
+changes privately. You may fork the repository on GitHub and share changes
+through a fork or pull request to propose fixes, translations or improvements
+to this project. You may also report bugs through GitHub Issues.
+
+You keep the rights to your contributions. By submitting a pull request,
+you give the project maintainers non-exclusive, royalty-free permission
+to review, use, modify and distribute your contribution as part of this
+project under these terms. Only submit material you have the right to share
+on that basis.
+
+4. Independent compatibility work
+
+You may create and distribute your own mods, data packs and integrations
+that work with this add-on. Write your own code and use your own assets.
+You may name the add-on to describe compatibility. Make it clear that your
+project is independent.
+
+5. Limits and other rights
+
+Except as permitted above, the following require prior written permission
+from the relevant rights holders.
+
+  - Re-uploading, mirroring or redistributing the add-on, including its JAR.
+  - Publishing or distributing modified builds, ports or repackaged copies.
+  - Copying the add-on's original code, data or artwork into another project.
+  - Selling the add-on or charging for access to a copy.
+
+Do not use the project name or branding to suggest that another project
+is official or endorsed. The icon exclusion above applies throughout these
+terms, including the permissions for modpacks and forks.
+
+These terms preserve rights granted by applicable law and by platform terms,
+including viewing and forking on GitHub and using files hosted on Modrinth
+in Modrinth modpacks. Any separate written permissions remain in effect.
+
+Minecraft, NeoForge, Streams Reflowing, Reflowing Core and other third-party
+components remain subject to their own terms. The Gradle Wrapper is distributed
+under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+
+Official downloads
+https://modrinth.com/mod/streams-reflowing-banks-and-beyond
+https://github.com/KeinoxXX/streams-reflowing-banks-and-beyond/releases
+
+Source, pull requests and permission requests
+https://github.com/KeinoxXX/streams-reflowing-banks-and-beyond
+https://github.com/KeinoxXX/streams-reflowing-banks-and-beyond/issues

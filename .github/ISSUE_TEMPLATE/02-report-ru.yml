@@ -1,0 +1,66 @@
+name: Ошибка или конфликт модов · Русский
+description: "Сообщите о вылете, ошибке или несовместимости Streams Reflowing: Banks & Beyond с другим модом."
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: С чем связана проблема?
+      options:
+        - Вылет или ошибка запуска
+        - Совместимость с другим модом
+        - Берега, растения, пещеры или структуры
+        - Течение или рыбалка
+        - Настройки сервера или синхронизация
+        - Пена у водопадов или частицы
+        - Производительность
+        - Другое
+    validations:
+      required: true
+
+  - type: dropdown
+    id: addon
+    attributes:
+      label: Версия Banks & Beyond
+      description: Версия указана в списке модов NeoForge и в конце имени JAR.
+      options:
+        - 1.0.0 Beta
+        - Другая версия или не знаю
+    validations:
+      required: true
+
+  - type: input
+    id: setup
+    attributes:
+      label: Версии игры и модов
+      description: Укажите версии Minecraft, NeoForge, Streams Reflowing и мода, с которым возник конфликт.
+      placeholder: 1.21.1 · NeoForge 21.1.268 · Streams Reflowing 3.0.0-pre358
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Как воспроизвести ошибку?
+      description: Опишите свои действия, ожидаемый результат и что произошло на самом деле. Если поможет, приложите скриншот.
+      placeholder: |
+        1. Зашёл на сервер и открыл Reflowing → Fixes.
+        2. Отключился и загрузил одиночный мир.
+        Ожидал, что вернутся мои настройки, но…
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Сведения о мире или сервере
+      description: |
+        **Генерация мира** – биом, режим Hydraulic или Classic, новые или старые чанки. Указывайте сид и координаты только для тестового мира, данные которого можно открыть всем.
+
+        **Сетевая игра** – версии аддона на клиенте и сервере, какая настройка отличалась и когда она изменилась.
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Фрагмент журнала
+      description: |
+        Вставьте строки с ошибкой из `logs/latest.log` или отчёта о вылете. **Сообщение увидят все.** Сначала удалите токены, адреса серверов, имена пользователей, личные пути к файлам и переписку.
+      render: text

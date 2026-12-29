@@ -1,0 +1,20 @@
+{
+  "biomes": [
+    "natures_spirit:pink_sandy_river"
+  ],
+  "bed": {
+    "block": [
+      "minecraft:air",
+      "streamsreflowing:chameleon"
+    ],
+    "pattern": "blobs"
+  },
+  "waterline": {
+    "block": "minecraft:air",
+    "reach": 12,
+    "pattern": "blobs"
+  },
+  "bank": {
+    "block": "streamsreflowing:chameleon"
+  }
+}

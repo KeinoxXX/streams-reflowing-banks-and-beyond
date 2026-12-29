@@ -1,0 +1,15 @@
+{
+  "biomes": [
+    "natures_spirit:pink_sandy_river"
+  ],
+  "surface": "streamsreflowing:surface",
+  "subsurface": "streamsreflowing:chameleon",
+  "sediment": [
+    {
+      "block": "streamsreflowing:surface",
+      "weight": 1
+    }
+  ],
+  "sediment_cover": 0.82,
+  "mobility": 0.28
+}

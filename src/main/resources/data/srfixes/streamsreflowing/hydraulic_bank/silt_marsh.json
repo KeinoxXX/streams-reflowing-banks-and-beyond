@@ -1,0 +1,28 @@
+{
+  "biomes": [
+    "regions_unexplored:bayou",
+    "regions_unexplored:old_growth_bayou",
+    "regions_unexplored:muddy_river",
+    "regions_unexplored:fen",
+    "natures_spirit:marsh",
+    "natures_spirit:bamboo_wetlands"
+  ],
+  "surface": "streamsreflowing:surface",
+  "subsurface": "streamsreflowing:chameleon",
+  "sediment": [
+    {
+      "block": "minecraft:mud",
+      "weight": 3
+    },
+    {
+      "block": "minecraft:clay",
+      "weight": 1
+    },
+    {
+      "block": "streamsreflowing:surface",
+      "weight": 4
+    }
+  ],
+  "sediment_cover": 0.59,
+  "mobility": 0.24
+}

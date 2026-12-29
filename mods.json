@@ -1,0 +1,48 @@
+{
+  "streams": {
+    "218": {
+      "url": "https://cdn.modrinth.com/data/oLS8HdJ1/versions/qAtzf8W8/StreamsReflowing-1.21.1-neoforge-3.0.0-pre218.jar",
+      "sha512": "44b2dd3f40d66b6b08372f8891dcde7c9f234ef3ade81bc558a992d22aef094a4d1a33fb1caaabdcccb45e9d37b930d48ef2325e3cbb186a833ada6d76d04d96"
+    },
+    "339": {
+      "url": "https://cdn.modrinth.com/data/oLS8HdJ1/versions/hm5G9EGY/StreamsReflowing-1.21.1-neoforge-3.0.0-pre339.jar",
+      "sha512": "f8f93d2895d65c577afffeb50c830a290149b1759d3cc5029b2e61891b08ae4875f796f166074877c75245132adaf3bd8a6b255a6317414111d378b31b219f79"
+    },
+    "343": {
+      "url": "https://cdn.modrinth.com/data/oLS8HdJ1/versions/Pr7Blh9T/StreamsReflowing-1.21.1-neoforge-3.0.0-pre343.jar",
+      "sha512": "1fdb93c5c9e37b6ef9d627c238536558cb47e7caf2b22b671b3366b6e39b6d9cc07f2f1c31d6259aa067ec64a25597f90647a7d8492365a85878a299118bebf5"
+    },
+    "358": {
+      "url": "https://cdn.modrinth.com/data/oLS8HdJ1/versions/eeknEMlB/StreamsReflowing-1.21.1-neoforge-3.0.0-pre358.jar",
+      "sha512": "b9cab3e694b8f818ac494a018cbfc84281e950d8dc73eea9ce103a82eefced34d11f08b3f7b4ab649eeebea4ce93d84a235a1857792f05d74922990b8421048c"
+    }
+  },
+  "biomes-o-plenty": {
+    "url": "https://cdn.modrinth.com/data/HXF82T3G/versions/BtZKRp69/BiomesOPlenty-neoforge-1.21.1-21.1.0.14.jar",
+    "sha512": "1569d9ed5b619f99d61a7cf1b2d886b278df2905b3ce9324f8e7a17c5c960312ec681cc06f1ad96644bde2cdc60440d8be9952f0ee0f84f7937210f46fbb21d7"
+  },
+  "glitchcore": {
+    "url": "https://cdn.modrinth.com/data/s3dmwKy5/versions/S2TfWrZR/GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
+    "sha512": "7a009ed163d03536fdfaee7b37cb1ec3073204dffcb06a683369aa88da8dbc3780b0ac69d466bb32a3ad9394c97b698d0fda676e1b4dd4edfc50ac5aa2283c32"
+  },
+  "terrablender": {
+    "url": "https://cdn.modrinth.com/data/kkmrDlKT/versions/6e8GCrLb/TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
+    "sha512": "9d4b2a1be5139c0fb2fad92ed21805b17d9e83b6ea48e637e018bb14063c1823a206390755dbfe8d025c20fd62ac11cdd84db53ddb956dabaeda01bff57bac50"
+  },
+  "wda": {
+    "url": "https://cdn.modrinth.com/data/8DfbfASn/versions/XIRJSFQ0/DungeonsArise-1.21.1-2.1.68-release.jar",
+    "sha512": "cf87e06c8a49c9147fac2cf4d218d0e0eb56bb75819ab85f84ed7ae775bb3e259e2ebd5c423696d4d9026f6a69698babf5e7c82c74e480fbbf107359ef30a97e"
+  },
+  "regions-unexplored": {
+    "url": "https://cdn.modrinth.com/data/Tkikq67H/versions/M9SMxdTX/regions-unexplored-0.6.3-neoforge-21.1.jar",
+    "sha512": "744b7c37cfc7613c0c5f8507a309f61adcb117ab4ac1c572ea7b167fa7bc64d6ab0096ef7a1f0be7d33c0614cf01f76b88f25cf35936040938930c82c8f42501"
+  },
+  "natures-spirit": {
+    "url": "https://cdn.modrinth.com/data/WBvnqHfV/versions/s7iUNnAb/natures_spirit-neoforge-1.21.1-2.4.3.jar",
+    "sha512": "a706453ec9d2e5a2ceef2691ee8b0050859932063444d7ae1a6903a2f2dd29569e98a53c62f9e70a356f3cd06bd98e53fa105ad6bc263864dd2cd121adde3468"
+  },
+  "lithostitched": {
+    "url": "https://cdn.modrinth.com/data/XaDC71GB/versions/cZu4cHY3/lithostitched-1.8.1-neoforge-21.1.jar",
+    "sha512": "6c02b8b269269d5aa84cb03bf824a1b5d52838e806c2fec8727eb4049925592dac9bb65c996858751fbb722f22ac59c4be09860e1f01e8f7b97c95be3faf7a57"
+  }
+}

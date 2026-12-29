@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "alexscaves:pewen_tree", "required": false },
+    { "id": "alexscaves:ancient_tree", "required": false },
+    { "id": "alexscaves:giant_ancient_tree", "required": false },
+    { "id": "alexscaves:candy_cane", "required": false },
+    { "id": "alexscaves:spilled_ice_cream_cone", "required": false },
+    { "id": "alexscaves:tesla_bulb", "required": false },
+    { "id": "alexscaves:tube_worm", "required": false },
+    { "id": "alexscaves:mussel", "required": false },
+    { "id": "regions_unexplored:special/calcite_pool", "required": false }
+  ]
+}
