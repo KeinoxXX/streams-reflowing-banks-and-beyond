@@ -17,6 +17,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.neoforged.fml.ModList;
 
 final class TerrainTests {
     private TerrainTests() {}
@@ -100,6 +101,25 @@ final class TerrainTests {
             verifyTerrain(h, "natures_spirit", Set.of("white_cliffs", "bamboo_wetlands", "marsh",
                     "red_sandy_river", "red_beach", "pink_sandy_river"));
         }
+        var mods = ModList.get();
+        if (mods.isLoaded("riverredux")) verifyRedux(h);
+        if (mods.isLoaded("climaterivers")) {
+            verifyTerrain(h, "climaterivers", Set.of("cold_river", "warm_river", "lukewarm_river"));
+        }
+        if (mods.isLoaded("terralith")) {
+            verifyTerrain(h, "terralith", Set.of("gravel_beach", "basalt_cliffs", "granite_cliffs", "warm_river", "white_cliffs"));
+        }
+        if (mods.isLoaded("biomeswevegone")) {
+            verifyTerrain(h, "biomeswevegone", Set.of("dacite_shore", "rainbow_beach", "basalt_barrera", "pale_bog"));
+        }
+        if (mods.isLoaded("clifftree")) {
+            verifyTerrain(h, "clifftree", Set.of("granite_shore", "diorite_shore", "gravelly_beach", "warm_river",
+                    "tropical_beach", "cold_river", "tropical_river", "snowy_diorite_shore"));
+        }
+        if (mods.isLoaded("expanded_ecosphere")) {
+            verifyTerrain(h, "wythers", Set.of("gravelly_river", "black_river", "desert_river", "tropical_forest_river",
+                    "gravelly_beach", "desert_beach", "black_beach", "tropical_beach"));
+        }
         var water = Reflowing.api().waters(level);
         // The cave mods change the biome layout. Some seed-0 stacks have no channels near spawn.
         int plans = 0;
@@ -181,6 +201,41 @@ final class TerrainTests {
         h.assertTrue(reopened.horizontalDistanceSqr() > 0.01, "Flow not restored");
         h.assertTrue(drift < 1.0e-6, "Enclosed item still drifted");
         h.succeed();
+    }
+
+    // Check the generated biome palette at the same quart coordinates as the climate sampler.
+    private static void verifyRedux(GameTestHelper h) {
+        var level = h.getLevel();
+        var source = level.getChunkSource();
+        var biomes = source.getGenerator().getBiomeSource();
+        var sampler = source.randomState().sampler();
+        var found = new java.util.HashSet<ResourceLocation>();
+        for (int r = 0; r <= 135 && found.size() < 3; r++) {
+            for (int x = -r; x <= r; x++) {
+                for (int z = -r; z <= r; z++) {
+                    if (Math.max(Math.abs(x), Math.abs(z)) != r) continue;
+                    var key = biomes.getNoiseBiome(x * 12, 15, z * 12, sampler).unwrapKey().orElseThrow();
+                    var id = key.location();
+                    if (!id.getNamespace().equals("riverredux") || found.contains(id)) continue;
+                    var chunk = level.getChunk(x * 3, z * 3);
+                    if (!chunk.getNoiseBiome(x * 12, 15, z * 12).is(key)) continue;
+                    int water = 0;
+                    for (int dx = 0; dx < 16; dx++) for (int dz = 0; dz < 16; dz++) {
+                        for (int y = 58; y <= 66; y++) {
+                            if (chunk.getFluidState(x * 48 + dx, y, z * 48 + dz).is(net.minecraft.tags.FluidTags.WATER)) {
+                                water++;
+                                break;
+                            }
+                        }
+                    }
+                    if (water > 0) {
+                        System.out.println("SRFIXES generated=" + id + " chunk=" + chunk.getPos() + " wetColumns=" + water);
+                        found.add(id);
+                    }
+                }
+            }
+        }
+        h.assertTrue(found.size() == 3, "Missing River Redux river in generated terrain " + found);
     }
 
     private static void verifyTerrain(GameTestHelper h, String namespace, Set<String> targets) {

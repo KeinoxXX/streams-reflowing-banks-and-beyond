@@ -1,0 +1,23 @@
+{
+  "biomes": [
+    "biomeswevegone:dacite_shore",
+    "biomeswevegone:rainbow_beach",
+    "biomeswevegone:pale_bog",
+    "natures_spirit:dunes_river"
+  ],
+  "bed": {
+    "block": [
+      "minecraft:air",
+      "minecraft:air",
+      "streamsreflowing:chameleon"
+    ],
+    "pattern": "blobs"
+  },
+  "waterline": {
+    "block": "minecraft:air",
+    "reach": 8
+  },
+  "bank": {
+    "block": "streamsreflowing:chameleon"
+  }
+}

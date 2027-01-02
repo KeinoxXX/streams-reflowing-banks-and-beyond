@@ -1,0 +1,27 @@
+{
+  "biomes": [
+    "terralith:granite_cliffs",
+    "clifftree:granite_shore",
+    "wythers:granite_canyon"
+  ],
+  "bed": {
+    "block": [
+      "streamsreflowing:chameleon",
+      "minecraft:granite",
+      "minecraft:gravel"
+    ],
+    "pattern": "blobs"
+  },
+  "waterline": {
+    "block": [
+      "minecraft:granite",
+      "streamsreflowing:chameleon",
+      "streamsreflowing:chameleon"
+    ],
+    "pattern": "blobs",
+    "reach": 7
+  },
+  "bank": {
+    "block": "streamsreflowing:chameleon"
+  }
+}

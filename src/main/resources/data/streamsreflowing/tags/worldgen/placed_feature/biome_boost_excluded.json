@@ -9,6 +9,11 @@
     { "id": "alexscaves:tesla_bulb", "required": false },
     { "id": "alexscaves:tube_worm", "required": false },
     { "id": "alexscaves:mussel", "required": false },
-    { "id": "regions_unexplored:special/calcite_pool", "required": false }
+    { "id": "regions_unexplored:special/calcite_pool", "required": false },
+    { "id": "terralith:skylands/waterfall", "required": false },
+    { "id": "terralith:yosemite/waterfall", "required": false },
+    { "id": "terralith:skylands/spring/lake", "required": false },
+    { "id": "biomesoplenty:hot_spring_vents", "required": false },
+    { "id": "regions_unexplored:patch/ash_vents_inferno", "required": false }
   ]
 }

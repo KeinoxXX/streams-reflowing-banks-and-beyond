@@ -1,7 +1,9 @@
 {
   "biomes": [
     "regions_unexplored:chalk_cliffs",
-    "natures_spirit:white_cliffs"
+    "natures_spirit:white_cliffs",
+    "terralith:white_cliffs",
+    "wythers:calcite_coast"
   ],
   "bed": {
     "block": [

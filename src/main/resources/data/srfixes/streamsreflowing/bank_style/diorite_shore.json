@@ -1,0 +1,26 @@
+{
+  "biomes": [
+    "clifftree:diorite_shore",
+    "clifftree:snowy_diorite_shore"
+  ],
+  "bed": {
+    "block": [
+      "streamsreflowing:chameleon",
+      "minecraft:diorite",
+      "minecraft:gravel"
+    ],
+    "pattern": "blobs"
+  },
+  "waterline": {
+    "block": [
+      "minecraft:diorite",
+      "streamsreflowing:chameleon",
+      "streamsreflowing:chameleon"
+    ],
+    "pattern": "blobs",
+    "reach": 7
+  },
+  "bank": {
+    "block": "streamsreflowing:chameleon"
+  }
+}

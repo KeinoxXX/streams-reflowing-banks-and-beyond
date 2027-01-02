@@ -24,6 +24,7 @@ body:
       label: Banks & Beyond version
       description: Check the NeoForge mod list or the version at the end of the JAR filename.
       options:
+        - 1.1.0 Beta
         - 1.0.0 Beta
         - Other or unknown
     validations:
@@ -34,7 +35,7 @@ body:
     attributes:
       label: Game and mod versions
       description: Include Minecraft, NeoForge, Streams Reflowing and any mod involved in the conflict.
-      placeholder: 1.21.1 · NeoForge 21.1.268 · Streams Reflowing 3.0.0-pre358
+      placeholder: 1.21.1 · NeoForge 21.1.268 · Streams Reflowing 3.0.0-pre388
 
   - type: textarea
     id: reproduce

@@ -27,6 +27,7 @@ public final class SrFixes {
     public SrFixes(ModContainer container, IEventBus bus) {
         container.registerConfig(ModConfig.Type.COMMON, SPEC);
         RuleSync.register(bus, SPEC);
+        bus.addListener(CliffTreeSprings::register);
         bus.addListener(SrFixes::setup);
     }
 
@@ -34,6 +35,7 @@ public final class SrFixes {
         event.enqueueWork(() -> {
             var api = Reflowing.api();
             var biomeMods = java.util.stream.Stream.of("biomesoplenty", "regions_unexplored", "natures_spirit",
+                    "terralith", "biomeswevegone", "riverredux", "climaterivers", "clifftree", "expanded_ecosphere",
                     "alexscaves", "yungscavebiomes").filter(ModList.get()::isLoaded).toList();
             LogUtils.getLogger().info("Streams Reflowing: Banks & Beyond loaded, API revision {}, biome mods {}",
                     api.revision(), biomeMods);

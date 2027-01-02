@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "riverredux:sandy_river", "required": false },
+    { "id": "riverredux:gravelly_river", "required": false },
+    { "id": "riverredux:tropical_river", "required": false },
+    { "id": "wythers:tropical_forest_river", "required": false }
+  ]
+}

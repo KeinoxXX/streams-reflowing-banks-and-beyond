@@ -1,0 +1,26 @@
+{
+  "biomes": [
+    "biomeswevegone:basalt_barrera",
+    "terralith:basalt_cliffs"
+  ],
+  "bed": {
+    "block": [
+      "streamsreflowing:chameleon",
+      "minecraft:basalt",
+      "minecraft:gravel"
+    ],
+    "pattern": "blobs"
+  },
+  "waterline": {
+    "block": [
+      "minecraft:basalt",
+      "streamsreflowing:chameleon",
+      "streamsreflowing:chameleon"
+    ],
+    "pattern": "blobs",
+    "reach": 7
+  },
+  "bank": {
+    "block": "streamsreflowing:chameleon"
+  }
+}

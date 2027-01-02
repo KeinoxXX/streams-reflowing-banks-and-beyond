@@ -4,12 +4,12 @@ plugins {
 }
 
 group = 'dev.keinox'
-version = '1.0.0'
+version = '1.1.0'
 base.archivesName = 'streams-reflowing-banks-and-beyond-1.21.1-neoforge'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-// Compile with API 16. Older installations must only load the Core bundled with their own Streams build.
-def compilePre = '358'
+// Compile with API 18. Older installations must only load the Core bundled with their own Streams build.
+def compilePre = '388'
 def mods = new groovy.json.JsonSlurper().parse(file('mods.json'))
 def streams = mods.remove('streams')
 def streamsPre = providers.gradleProperty('streamsPre').getOrElse(compilePre)
@@ -18,24 +18,27 @@ if (!streams.containsKey(streamsPre)) {
 }
 mods.streams = streams[streamsPre]
 
-def withBop = providers.gradleProperty('bop').isPresent()
-def withWda = providers.gradleProperty('wda').isPresent()
-def withRegions = providers.gradleProperty('regions').isPresent()
-def withNature = providers.gradleProperty('nature').isPresent()
-def enabled = { name ->
-    switch (name) {
-        case 'streams': return true
-        case 'wda': return withWda
-        case 'regions-unexplored': return withRegions
-        case 'natures-spirit': return withNature
-        case 'lithostitched': return withNature || withRegions
-        case ['biomes-o-plenty', 'terrablender', 'glitchcore']: return withBop
-        default: throw new GradleException("Unknown test dependency: $name")
-    }
+// Keep compatibility fixtures opt-in. The old -Pbop, -Pnature, -Pregions and -Pwda flags still work.
+def fixtures = new groovy.json.JsonSlurper().parse(file('worldgen-tests.json'))
+def profiles = providers.gradleProperty('worldgen').getOrElse('').tokenize(',')
+profiles.addAll(['bop','wda','regions','nature'].findAll { providers.gradleProperty(it).isPresent() })
+profiles = profiles.unique().sort()
+def selected = ['streams'] as Set
+profiles.each { key ->
+    if (!fixtures.containsKey(key)) throw new GradleException("Unknown test profile: $key")
+    selected.addAll(fixtures[key])
 }
+if (!mods.keySet().containsAll(selected)) throw new GradleException("Missing test dependency in mods.json")
+def enabled = { name -> selected.contains(name) }
+def suffix = profiles.isEmpty() ? '' : '-' + profiles.join('-')
 def profileTest = providers.gradleProperty('profileTest').isPresent()
 def terrain = providers.gradleProperty('terrain').isPresent()
 def gameTests = gradle.startParameter.taskNames.any { it.toLowerCase().contains("gametestserver") }
+// Keep the test structures and the terrain preset out of production resource output.
+def wythersTerrain = gameTests && terrain && profiles.contains('wythers')
+def resourceSet = gameTests ? (terrain ? 'terrain' : 'flat') : 'production'
+if (wythersTerrain) resourceSet = 'terrain-wythers'
+sourceSets.main.output.resourcesDir = layout.buildDirectory.dir("resources/${resourceSet}").get().asFile
 if (gameTests) {
     if (terrain) sourceSets.main.resources.srcDir('src/terrain/resources')
     sourceSets.main.java.srcDir('src/gametest/java')
@@ -44,8 +47,7 @@ if (gameTests) {
 
 runs {
     configureEach {
-        workingDirectory project.layout.projectDirectory.dir('run').dir(name + '-pre' + streamsPre + (withBop ? '-bop' : '') + (withWda ? '-wda' : '') +
-                (withRegions ? '-regions' : '') + (withNature ? '-nature' : '') +
+        workingDirectory project.layout.projectDirectory.dir('run').dir(name + '-pre' + streamsPre + suffix +
                 (terrain ? '-terrain' : '') + (profileTest ? '-profile' : ''))
         modSource project.sourceSets.main
         systemProperty 'forge.logging.console.level', 'info'
@@ -57,20 +59,21 @@ runs {
     gameTestServer {
         systemProperty 'neoforge.enabledGameTestNamespaces', 'srfixes'
         systemProperty 'srfixes.streamsPre', streamsPre
-        systemProperty 'srfixes.standalone', String.valueOf(!(withBop || withWda || withRegions || withNature || profileTest))
+        systemProperty 'srfixes.standalone', String.valueOf(profiles.isEmpty() && !profileTest)
         systemProperty 'srfixes.terrain', String.valueOf(terrain)
-        systemProperty 'srfixes.testWda', String.valueOf(withWda)
-        systemProperty 'srfixes.testBop', String.valueOf(withBop)
-        systemProperty 'srfixes.testRegions', String.valueOf(withRegions)
-        systemProperty 'srfixes.testNature', String.valueOf(withNature)
+        systemProperty 'srfixes.testWda', String.valueOf(profiles.contains('wda'))
+        systemProperty 'srfixes.testBop', String.valueOf(profiles.contains('bop'))
+        systemProperty 'srfixes.testRegions', String.valueOf(profiles.contains('regions'))
+        systemProperty 'srfixes.testNature', String.valueOf(profiles.contains('nature'))
+        systemProperty 'srfixes.expectedMods', selected.findAll { it != 'streams' }.collect { mods[it].id }.join(',')
         systemProperty 'srfixes.profile', String.valueOf(profileTest)
     }
 }
 
 // Resolve the official mods separately. No dependency classes are shipped in the add-on.
-def localFile = { entry -> file(".local/${entry.url.tokenize('/').last()}") }
+def localFile = { entry -> file(".local/${new URI(entry.url).path.tokenize('/').last()}") }
 def fetchMods = tasks.register('fetchMods') {
-    inputs.file 'mods.json'
+    inputs.files 'mods.json', 'worldgen-tests.json'
     doLast {
         def dependencies = mods.findAll { name, entry -> enabled(name) }.values().toList()
         if (streamsPre != compilePre) dependencies.add(streams[compilePre])
@@ -111,8 +114,26 @@ tasks.named('processResources') {
     includeEmptyDirs = false
     def addonVersion = project.version.toString()
     inputs.property('modVersion', addonVersion)
+    inputs.property('streamsMaxPre', compilePre)
+    // GameTest loads the flat preset directly. Expanded Ecosphere provides its
+    // climate map through the dimension instead of the vanilla noise preset.
+    // Use the mod's own definition in the disposable test resources only.
+    if (wythersTerrain) {
+        dependsOn fetchMods
+        def partner = localFile(mods['expanded-ecosphere'])
+        inputs.file(partner)
+        doLast {
+            new java.util.zip.ZipFile(partner).withCloseable { zip ->
+                def entry = zip.getEntry('resources/ee_default/data/minecraft/dimension/overworld.json')
+                if (entry == null) throw new GradleException('Missing Expanded Ecosphere overworld')
+                def preset = new File(destinationDir, 'data/minecraft/worldgen/world_preset/flat.json')
+                def overworld = zip.getInputStream(entry).withCloseable { it.getText('UTF-8') }
+                preset.setText('{"dimensions":{"minecraft:overworld":' + overworld + '}}', 'UTF-8')
+            }
+        }
+    }
     filesMatching('META-INF/neoforge.mods.toml') {
-        expand(modVersion: addonVersion)
+        expand(modVersion: addonVersion, streamsMaxPre: compilePre)
     }
 }
 tasks.named('jar') {
@@ -120,6 +141,8 @@ tasks.named('jar') {
     from('LICENSE') { into 'META-INF' }
     from('docs/LICENSE.ru.md') { into 'META-INF/docs' }
     exclude '**/*Tests*.class', 'data/minecraft/worldgen/world_preset/flat.json', 'data/srfixes/structure/test_*.nbt'
+    // A synced workspace can contain numbered conflict copies of generated files.
+    exclude { entry -> entry.name ==~ /.* [0-9]+\.[^.]+/ }
     reproducibleFileOrder = true
     preserveFileTimestamps = false
 }

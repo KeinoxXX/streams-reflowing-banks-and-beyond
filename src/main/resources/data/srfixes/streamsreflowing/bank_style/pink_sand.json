@@ -1,6 +1,8 @@
 {
   "biomes": [
-    "natures_spirit:pink_sandy_river"
+    "natures_spirit:pink_sandy_river",
+    "natures_spirit:tropical_shores",
+    "natures_spirit:drylands"
   ],
   "bed": {
     "block": [

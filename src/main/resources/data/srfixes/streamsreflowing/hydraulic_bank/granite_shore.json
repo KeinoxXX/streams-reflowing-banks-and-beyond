@@ -1,0 +1,25 @@
+{
+  "biomes": [
+    "terralith:granite_cliffs",
+    "clifftree:granite_shore",
+    "wythers:granite_canyon"
+  ],
+  "surface": "streamsreflowing:surface",
+  "subsurface": "streamsreflowing:chameleon",
+  "sediment": [
+    {
+      "block": "streamsreflowing:surface",
+      "weight": 4
+    },
+    {
+      "block": "minecraft:granite",
+      "weight": 4
+    },
+    {
+      "block": "minecraft:gravel",
+      "weight": 1
+    }
+  ],
+  "sediment_cover": 0.36,
+  "mobility": 0.63
+}

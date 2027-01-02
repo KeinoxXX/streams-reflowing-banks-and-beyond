@@ -24,6 +24,7 @@ body:
       label: Версия Banks & Beyond
       description: Версия указана в списке модов NeoForge и в конце имени JAR.
       options:
+        - 1.1.0 Beta
         - 1.0.0 Beta
         - Другая версия или не знаю
     validations:
@@ -34,7 +35,7 @@ body:
     attributes:
       label: Версии игры и модов
       description: Укажите версии Minecraft, NeoForge, Streams Reflowing и мода, с которым возник конфликт.
-      placeholder: 1.21.1 · NeoForge 21.1.268 · Streams Reflowing 3.0.0-pre358
+      placeholder: 1.21.1 · NeoForge 21.1.268 · Streams Reflowing 3.0.0-pre388
 
   - type: textarea
     id: reproduce

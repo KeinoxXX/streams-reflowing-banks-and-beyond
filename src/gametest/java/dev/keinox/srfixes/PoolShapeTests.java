@@ -40,8 +40,35 @@ public final class PoolShapeTests {
                 }
             }
         }
+        wetRow(h);
         System.out.println("SRFIXES pool rectangles=36 source positions=" + checked);
         h.succeed();
+    }
+
+    // Slide a narrow pool through every local x coordinate. Water on the
+    // far side of the walls must never count towards the width.
+    private static void wetRow(GameTestHelper h) {
+        var level = h.getLevel();
+        var row = h.absolutePos(BlockPos.ZERO).atY(280);
+        for (int x = -6; x <= 26; x++) {
+            var p = row.east(x);
+            level.setBlock(p.below(), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(p.north(), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(p.south(), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(p, Blocks.WATER.defaultBlockState(), 2);
+        }
+        for (int start = 0; start < 16; start++) {
+            var first = row.east(start);
+            level.setBlock(first.west(), Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(first.east(5), Blocks.STONE.defaultBlockState(), 2);
+            for (int i = 0; i < 5; i++) {
+                h.assertTrue(EnclosedWater.filter(level, first.east(i), CURRENT) == Vec3.ZERO,
+                        "Looked past a wall at offset " + start + ", source " + i);
+            }
+            level.setBlock(first.east(5), Blocks.WATER.defaultBlockState(), 2);
+            h.assertTrue(EnclosedWater.filter(level, first, CURRENT) == CURRENT, "Missed open row at " + start);
+            level.setBlock(first.west(), Blocks.WATER.defaultBlockState(), 2);
+        }
     }
 
     @GameTest(template = "test_empty")

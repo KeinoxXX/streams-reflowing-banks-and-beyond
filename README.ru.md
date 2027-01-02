@@ -1,14 +1,14 @@
 <div align="center">
   <h1><img src="docs/banner.svg" width="100%" alt="Streams Reflowing: Banks &amp; Beyond"></h1>
   <p><strong>Minecraft Java 1.21.1 &nbsp; · &nbsp; NeoForge 21.1.235+ (21.1.x) &nbsp; · &nbsp; Java 21</strong></p>
-  <p><strong><a href="https://github.com/KeinoxXX/streams-reflowing-banks-and-beyond/releases/download/v1.0.0/streams-reflowing-banks-and-beyond-1.21.1-neoforge-1.0.0.jar">↓ Скачать 1.0.0 Beta (.jar)</a> &nbsp; · &nbsp; Обязателен <a href="https://modrinth.com/mod/streams-reflowing/versions">Streams Reflowing</a></strong><br>
-  Диапазон версий Streams Reflowing в метаданных аддона <strong>3.0.0-pre218 – 3.0.0-pre358</strong> (включительно)</p>
-  <p>Проверены в игре &nbsp; <a href="https://modrinth.com/mod/streams-reflowing/version/qAtzf8W8">pre218</a> · <a href="https://modrinth.com/mod/streams-reflowing/version/hm5G9EGY">pre339</a> · <a href="https://modrinth.com/mod/streams-reflowing/version/Pr7Blh9T">pre343</a> · <a href="https://modrinth.com/mod/streams-reflowing/version/eeknEMlB">pre358</a><br>
-  Остальные сборки в этом диапазоне не проверялись.</p>
+  <p><strong><a href="https://github.com/KeinoxXX/streams-reflowing-banks-and-beyond/releases/download/v1.1.0/streams-reflowing-banks-and-beyond-1.21.1-neoforge-1.1.0.jar">↓ Скачать 1.1.0 Beta (.jar)</a> &nbsp; · &nbsp; Обязателен <a href="https://modrinth.com/mod/streams-reflowing/versions">Streams Reflowing</a> 3.0.0-pre218 – 3.0.0-pre388</strong><br>
+  <strong><a href="docs/BUILD.md">Сборка из исходников</a></strong> · <a href="CHANGELOG.md">Что нового в 1.1.0</a></p>
+  <p>Проверены в игре &nbsp; <a href="https://modrinth.com/mod/streams-reflowing/version/qAtzf8W8">pre218</a> · <a href="https://modrinth.com/mod/streams-reflowing/version/hm5G9EGY">pre339</a> · <a href="https://modrinth.com/mod/streams-reflowing/version/Pr7Blh9T">pre343</a> · <a href="https://modrinth.com/mod/streams-reflowing/version/eeknEMlB">pre358</a> · <a href="https://modrinth.com/mod/streams-reflowing/version/eBfUWuwL">pre380</a> · <a href="https://modrinth.com/mod/streams-reflowing/version/Haj95a0H">pre383</a> · <a href="https://modrinth.com/mod/streams-reflowing/version/d3oTsZwh">pre386</a> · <a href="https://modrinth.com/mod/streams-reflowing/version/VzSxEboM">pre388</a><br>
+  Другие сборки в этом диапазоне не проверялись.</p>
   <p><a href="https://github.com/KeinoxXX/streams-reflowing-banks-and-beyond/releases">Все версии</a> &nbsp; · &nbsp; <a href="https://modrinth.com/mod/streams-reflowing-banks-and-beyond">Modrinth</a> &nbsp; · &nbsp; <a href="https://github.com/KeinoxXX/streams-reflowing-banks-and-beyond/issues/new/choose">Сообщить об ошибке</a> &nbsp; · &nbsp; <a href="README.md">English</a></p>
 </div>
 
-**Streams Reflowing: Banks & Beyond** добавляет шесть вариантов оформления берегов для биомов из других модов. Аддон также убирает течение в закрытых бассейнах и помогает вытащить улов из быстрой воды. Это неофициальное дополнение для [Streams Reflowing](https://modrinth.com/mod/streams-reflowing) от nicejohn.
+**Streams Reflowing: Banks & Beyond** подбирает оформление берегов для 60 биомов из девяти модов. Аддон также убирает течение в закрытых бассейнах и помогает вытащить улов из быстрой воды. Это неофициальное дополнение для [Streams Reflowing](https://modrinth.com/mod/streams-reflowing) от nicejohn.
 
 [Установка](#установка-и-настройки) · [Что меняется](#что-меняется-в-игре) · [До и после](#сравнение-в-бассейне) · [Совместимость](#совместимость-с-другими-модами) · [Поддержка](#модпаки-и-поддержка)
 
@@ -23,7 +23,7 @@
 
 ## Что меняется в игре
 
-- **Берега.** В режимах Hydraulic и Classic материал берега зависит от биома. Для ручьёв предусмотрено шесть вариантов оформления.
+- **Берега.** В режимах Hydraulic и Classic материал берега зависит от биома. Для ручьёв предусмотрено 11 вариантов оформления. В мирах, созданных на pre383 и новее, водопады в режиме Hydraulic больше не покрывают мхом вулканические берега и красный песок в новых чанках.
 - **Бассейны.** Чтобы вода успокоилась, сделайте сплошные стенки и дно. Заполните бассейн блоками-источниками воды на глубину **в один блок**. Максимальный размер бассейна составляет **5×5 блоков**. Если убрать стенку, течение вернётся.
 - **Рыбалка.** При подсечке улов приподнимается над водой, чтобы его не унесло течением. Для этого над поверхностью должно быть свободное место.
 - **Игра на сервере.** Пока вы подключены, действуют правила сервера для бассейнов, рыбалки и защиты дирижаблей. После выхода снова работают ваши настройки. Отображение пены на водопадах вы всегда настраиваете сами.
@@ -45,16 +45,22 @@
 
 | Необязательный мод | Версия из тестов | Что меняется | Где действует |
 | --- | --- | --- | --- |
-| Biomes O’ Plenty | 21.1.0.14 | В вулканических биомах на берегах появляются базальт и чернит. Подводные растения растут на большем числе видов песка. | Только новые чанки |
-| Regions Unexplored | 0.6.3 | В Chalk Cliffs появляются светлые берега, в Gravel Beach – гравийные, а в болотах – илистые. Кальцитовые бассейны больше не генерируются дважды. | Только новые чанки |
-| Nature’s Spirit | 2.4.3 | На берегах Pink Sandy River и Red Sandy River сохраняется характерный для этих биомов розовый и красный песок. | Только новые чанки |
-| YUNG’s Cave Biomes | 3.1.1 | В Frosted Caves и Lost Caves сохраняются местные растения и оформление берегов. | Только новые чанки |
+| [Biomes O’ Plenty](https://modrinth.com/mod/biomes-o-plenty) | 21.1.0.15 | В Gravel Beach сохраняется гравий, а у вулканов появляются базальт и чернит. При усилении растительности жерла горячих источников пропускаются. | Только новые чанки |
+| [Regions Unexplored](https://modrinth.com/mod/regions-unexplored) | 0.6.3 | У тропических рек песчаное дно, у болот илистые берега. Дополнительная генерация растений пропускает кальцитовые бассейны и пепловые жерла. | Только новые чанки |
+| [Nature’s Spirit](https://modrinth.com/mod/natures-spirit) | 2.4.3 | Берега сохраняют розовый и красный песок, белые скалы и почву болот. | Только новые чанки |
+| [Terralith](https://modrinth.com/datapack/terralith) | 2.6.2 | Базальтовые, гранитные и белые скалы, гравийные пляжи и тёплые реки получают разные материалы. Выбранные водопады и источники исключены из повторной генерации растений. | Только новые чанки |
+| [Oh The Biomes We’ve Gone](https://modrinth.com/mod/oh-the-biomes-weve-gone) | 2.7.0 | В Rainbow Beach и Dacite Shore сохраняются местные породы и цвета. Для подводных растений подходят новые виды песка и грунта. | Только новые чанки |
+| [River Redux](https://modrinth.com/mod/river-redux) | 0.4.0 | Все три биома получают речной тег. В Gravelly River используется гравий, в Sandy River и Tropical River – песок. | Только новые чанки |
+| [Climate Rivers](https://modrinth.com/mod/climate-rivers) | 21.1.3 | В холодных реках появляются гравий и камень, в тёплых – песок. | Только новые чанки |
+| [CliffTree](https://modrinth.com/mod/clifftree) | 3.3 backport + [VanillaBackport 1.2.2](https://modrinth.com/mod/vanillabackport) | Исправлен вылет при генерации Sulfur Caves. Гранит и диорит сохраняются на каменистых берегах. В тропических реках появляется ил. | Только новые чанки |
+| [Wythers’ Expanded Ecosphere](https://modrinth.com/mod/expanded-ecosphere) | 3.4.7 | Для пустынных и илистых рек, гравийных отмелей и кальцитовых берегов подобраны местные материалы. Tropical Forest River получает речной тег. | Только новые чанки |
+| [YUNG’s Cave Biomes](https://modrinth.com/mod/yungs-cave-biomes) | 3.1.1 | В Frosted Caves и Lost Caves сохраняются местные растения и оформление берегов. | Только новые чанки |
 | Alex’s Caves | 2.0.10 | В четырёх пещерных биомах сохраняются естественные берега. Streams Reflowing пропускает восемь элементов декора, чтобы они не появлялись дважды. | Только новые чанки |
-| When Dungeons Arise | 2.1.68 | Дирижабли Heavenly Rider, Heavenly Challenger и Heavenly Conqueror остаются целыми, если появляются высоко над ручьями. | Только новые чанки |
-| Fowl Play | Нет данных | Течение не уносит водоплавающих птиц. | В любых чанках |
+| [When Dungeons Arise](https://modrinth.com/mod/when-dungeons-arise) | 2.1.68 | Дирижабли Heavenly Rider, Heavenly Challenger и Heavenly Conqueror остаются целыми, если появляются высоко над ручьями. | Только новые чанки |
+| [Fowl Play](https://modrinth.com/mod/fowlplay) | Нет данных | Течение не уносит водоплавающих птиц. | В любых чанках |
 | Particular, Subtle Effects или Effective | Нет данных | Можно оставить один эффект пены на водопадах или совсем отключить пену. | Только на клиенте |
 
-Версии в таблице проверяли во время разработки на сервере со **Streams Reflowing pre218** и **NeoForge 21.1.268**. [Тесты 1.0.0 Beta](docs/BUILD.md#compatibility-tests) проходят без дополнительных модов. «Нет данных» означает, что точную версию подтвердить не удалось.
+Для девяти модов биомов проверены привязки материалов и тегов на **Streams Reflowing pre388** и **NeoForge 21.1.268**. Alex’s Caves проверялся отдельно на pre218. Выбирайте только сборки и порты для вашего загрузчика и версии игры. Изменения тегов применяются при загрузке данных. Новые материалы появляются при генерации чанков. [Условия проверки](docs/BUILD.md#world-generation).
 
 ## Модпаки и поддержка
 

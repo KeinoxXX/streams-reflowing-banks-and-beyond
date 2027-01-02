@@ -46,6 +46,9 @@ public class SrGameTests {
             h.assertTrue(ids.equals(Set.of("minecraft", "neoforge", "reflowing", "streamsreflowing", SrFixes.ID)),
                     "Unexpected standalone mod list " + ids);
         }
+        for (String id : System.getProperty("srfixes.expectedMods", "").split(",")) {
+            if (!id.isEmpty()) h.assertTrue(mods.isLoaded(id), "Missing test mod " + id);
+        }
         var addon = mods.getModContainerById(SrFixes.ID).orElseThrow().getModInfo();
         String pre = System.getProperty("srfixes.streamsPre");
         String expected = "3.0.0-pre" + pre;
@@ -54,15 +57,15 @@ public class SrGameTests {
             h.assertTrue(expected.equals(info.getVersion().toString()), "Wrong runtime " + id + " " + info.getVersion());
             var range = addon.getDependencies().stream().filter(dep -> dep.getModId().equals(id))
                     .findFirst().orElseThrow().getVersionRange();
-            for (int number = 217; number <= 359; number++) {
+            for (int number = 217; number <= 389; number++) {
                 var candidate = new DefaultArtifactVersion("3.0.0-pre" + number);
-                h.assertTrue(range.containsVersion(candidate) == (number >= 218 && number <= 358),
+                h.assertTrue(range.containsVersion(candidate) == (number >= 218 && number <= 388),
                         "Incorrect " + id + " constraint at " + candidate);
             }
             h.assertFalse(range.containsVersion(new DefaultArtifactVersion("3.0.0")), "Unverified final release");
         }
         System.out.println("SRFIXES runtime=" + expected + " API=" + Reflowing.api().revision()
-                + " versions=218..358 boundaries=217,359,final");
+                + " versions=218..388 boundaries=217,389,final");
         h.succeed();
     }
 
@@ -70,11 +73,13 @@ public class SrGameTests {
     public static void settings(GameTestHelper h) {
         var api = Reflowing.api();
         String pre = System.getProperty("srfixes.streamsPre");
-        h.assertTrue(Reflowing.REVISION == 16, "Compile against the pre358 API");
+        h.assertTrue(Reflowing.REVISION == 18, "Compile against the pre388 API");
         int revision = switch (pre) {
             case "218" -> 14;
             case "339", "343" -> 15;
-            case "358" -> 16;
+            case "358", "380" -> 16;
+            case "383" -> 17;
+            case "386", "388" -> 18;
             default -> throw new AssertionError("No API revision specified for pre" + pre);
         };
         h.assertTrue(api.revision() == revision, "Unexpected runtime API " + api.revision());

@@ -20,5 +20,8 @@
     }
   ],
   "sediment_cover": 0.43,
-  "mobility": 0.72
+  "mobility": 0.72,
+  "spray": {
+    "amount": 0
+  }
 }

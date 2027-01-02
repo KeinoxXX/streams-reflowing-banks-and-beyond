@@ -15,34 +15,232 @@
     "358": {
       "url": "https://cdn.modrinth.com/data/oLS8HdJ1/versions/eeknEMlB/StreamsReflowing-1.21.1-neoforge-3.0.0-pre358.jar",
       "sha512": "b9cab3e694b8f818ac494a018cbfc84281e950d8dc73eea9ce103a82eefced34d11f08b3f7b4ab649eeebea4ce93d84a235a1857792f05d74922990b8421048c"
+    },
+    "380": {
+      "url": "https://cdn.modrinth.com/data/oLS8HdJ1/versions/eBfUWuwL/StreamsReflowing-1.21.1-neoforge-3.0.0-pre380.jar",
+      "sha512": "33ad4ab70283fe42a944860194e0d81495003a856c0d81e8b3a53d039b6301887e507f0a1b408b8434a488d48221a6224fcc47480bd2b12f70e4be4d7b1942d1"
+    },
+    "383": {
+      "url": "https://cdn.modrinth.com/data/oLS8HdJ1/versions/Haj95a0H/StreamsReflowing-1.21.1-neoforge-3.0.0-pre383.jar",
+      "sha512": "f376aabef03092acfd64cbcb12cfac8e3f82b682956ac6e4740ff41127be5661ffef24d66b2e583e5c5aa5345ef2573819d790b29e0da67871fda793856cb326"
+    },
+    "386": {
+      "url": "https://cdn.modrinth.com/data/oLS8HdJ1/versions/d3oTsZwh/StreamsReflowing-1.21.1-neoforge-3.0.0-pre386.jar",
+      "sha512": "4c3b421691100b304d499f3e8a910d292f5f35947d89fb1582f0a2279e399b35048fb0092b6b1c3d2d5e6ea8df2bd3c8df88446de3d1e0af77f23f037f24c608"
+    },
+    "388": {
+      "url": "https://cdn.modrinth.com/data/oLS8HdJ1/versions/VzSxEboM/StreamsReflowing-1.21.1-neoforge-3.0.0-pre388.jar",
+      "sha512": "0dceaa9296f6bedb1736b4d1ccf7dcaa2e5c0d5dd992119b1d525e880c287224851d0f4bdfadc2fef8bb9d408491fc5b16693d7771b6e4a4e44d006cac321143"
     }
   },
   "biomes-o-plenty": {
-    "url": "https://cdn.modrinth.com/data/HXF82T3G/versions/BtZKRp69/BiomesOPlenty-neoforge-1.21.1-21.1.0.14.jar",
-    "sha512": "1569d9ed5b619f99d61a7cf1b2d886b278df2905b3ce9324f8e7a17c5c960312ec681cc06f1ad96644bde2cdc60440d8be9952f0ee0f84f7937210f46fbb21d7"
+    "url": "https://cdn.modrinth.com/data/HXF82T3G/versions/JNZAHK4D/BiomesOPlenty-neoforge-1.21.1-21.1.0.15.jar",
+    "sha512": "50ec460801be7f0eed563a4a858e034dc7f92fea8c4de3cf78c910163efb225c8904c607241f11b119c0fd6f4968e891fa95a650335cc850a6566d80add7c66e",
+    "id": "biomesoplenty"
+  },
+  "clifftree": {
+    "url": "https://cdn.modrinth.com/data/59ypHk8x/versions/ihoJ0oCq/clifftree-3.3-neoforge-1.21.1-backport.jar",
+    "sha512": "0b15c41c075ba158a861ca5fd2f244fe2e30b67afe8497c7b517c5af4cf2dcc6f11c3cb496da3dbdb9eecfbf32c8b41898474a0ee496304d97a05ef84892f74f",
+    "id": "clifftree"
+  },
+  "climate-rivers": {
+    "url": "https://cdn.modrinth.com/data/DzZWws4q/versions/qHngFoBS/ClimateRivers-v21.1.3-1.21.1-NeoForge.jar",
+    "sha512": "7d4d2c76b90149dfac47ce755efe2d809e42aefc4f43cfc8a42a777805ed75936d1adb215c15a3c08fd3b6662da05f38fe68a1cab78024d46970901fff034766",
+    "id": "climaterivers"
+  },
+  "cloth-config": {
+    "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/hKRoaPL6/cloth-config-15.0.166-neoforge.jar",
+    "sha512": "4060291c22073df88e5f79e5f458dc9f3b98ac70d4ea4f13f18bf774a8b18edba7e4c2cb7d9a6ecde28e688164fac9d4e61296f1fc1df28ac80576337392e1ac",
+    "id": "cloth_config"
+  },
+  "continents": {
+    "url": "https://cdn.modrinth.com/data/bQ5TJA1E/versions/bVXaqvWr/Continents_26.2_v1.1.14.jar",
+    "sha512": "c6ce875302ae2dc7962480135af970e64e70c19f28fffb2bdabc6d7cb9ea832d36c9a31cd5a1a71346b95dd23c033843702f4688ca4f533f7890a5757bd3ec82",
+    "id": "continents"
+  },
+  "corgilib": {
+    "url": "https://cdn.modrinth.com/data/ziOp6EO8/versions/Za7PInLk/Corgilib-NeoForge-1.21.1-5.0.0.10.jar",
+    "sha512": "38107fc4823b54dee5107abb916231f2a9b18a1ae2947ed4c4d9e1af68e70cfa6d8a84019633074bcba478541b9723a9ed26abfb2e14b28b716180cf70efbca2",
+    "id": "corgilib"
+  },
+  "cristel-lib": {
+    "url": "https://cdn.modrinth.com/data/cl223EMc/versions/Sduz0AWP/cristellib-neoforge-1.21.1-3.1.7.jar",
+    "sha512": "6d21ceb6cd91e63a248251ded3812208ed5ea4f36abb11e8c6e16aa119a95b0e714f59ec7689ae1b1248c9831e5e3e63aa681aa7dfa9b220d93741118466cbd6",
+    "id": "cristellib"
+  },
+  "dungeons-and-taverns": {
+    "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/BYUUUeZA/dungeons-and-taverns-v4.4.4.jar",
+    "sha512": "83069dc336bcc212059f753923373d9522aa5953bf4b4fe2a8cfa666b4e28d2d017daa66c4b35e315c3be8d1ad60c2872879dd47cc1f47665ebbfd102da76976",
+    "id": "mr_dungeons_andtaverns"
+  },
+  "expanded-ecosphere": {
+    "url": "https://cdn.modrinth.com/data/O1XGs7ps/versions/IWfNhdRG/expanded_ecosphere-neoforge-3.4.7.jar",
+    "sha512": "082878bc17391f48bb0243261904f9d6c2699766766c8ca3352b1b0f1498824efd25d1123abb1dc44b7f602d496ec4691eb2af5b54f5cdc6ec84ca43b9d6e7a8",
+    "id": "expanded_ecosphere"
+  },
+  "explorify": {
+    "url": "https://cdn.modrinth.com/data/HSfsxuTo/versions/oyrAnNG8/Explorify%20v1.6.6.mod.jar",
+    "sha512": "d4368c83b493c6fcf9b489cd91b4d1e468d695d099d9df3845a6fcee07ef58dc35074557d0108627b98c9941b1e6a6c0bcdbbcd121e8915514a21b91e9d38530",
+    "id": "explorify"
+  },
+  "freeterraforged": {
+    "url": "https://cdn.modrinth.com/data/4ZFPRF02/versions/gU4J7GiI/freeterraforged-1.0.0-neoforge-1.21.1.jar",
+    "sha512": "8e2adfe5a4ad7cbc5478966da63f6027f434dfaec948cee784d5a59715a1207be08cb96b75b808ee42844b765350890ec5fa378db603b93ba92ba2c9ec69251a",
+    "id": "freeterraforged"
+  },
+  "geckolib": {
+    "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/k7D9pAsm/geckolib-neoforge-1.21.1-4.9.6.jar",
+    "sha512": "71c0a40068fcaeae30d22aae098de107a50d3584aac38f38e0479bd299e7bc1529c8bbdcf1176a7b92ed95fb841e636f07afeb41ab205a5e9ee857231409cf33",
+    "id": "geckolib"
+  },
+  "geophilic": {
+    "url": "https://cdn.modrinth.com/data/hl5OLM95/versions/xRTGfz4S/Geophilic%20v3.8.mod.jar",
+    "sha512": "354bf1597fdcc458733b6f54c1be3e30bfa3180ac553efcda543c0c12204ff13a7d03599069caa5241a42516f501bb0586ef29e410257566cd2654a9ee1639d1",
+    "id": "geophilic"
   },
   "glitchcore": {
     "url": "https://cdn.modrinth.com/data/s3dmwKy5/versions/S2TfWrZR/GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
-    "sha512": "7a009ed163d03536fdfaee7b37cb1ec3073204dffcb06a683369aa88da8dbc3780b0ac69d466bb32a3ad9394c97b698d0fda676e1b4dd4edfc50ac5aa2283c32"
+    "sha512": "7a009ed163d03536fdfaee7b37cb1ec3073204dffcb06a683369aa88da8dbc3780b0ac69d466bb32a3ad9394c97b698d0fda676e1b4dd4edfc50ac5aa2283c32",
+    "id": "glitchcore"
   },
-  "terrablender": {
-    "url": "https://cdn.modrinth.com/data/kkmrDlKT/versions/6e8GCrLb/TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
-    "sha512": "9d4b2a1be5139c0fb2fad92ed21805b17d9e83b6ea48e637e018bb14063c1823a206390755dbfe8d025c20fd62ac11cdd84db53ddb956dabaeda01bff57bac50"
-  },
-  "wda": {
-    "url": "https://cdn.modrinth.com/data/8DfbfASn/versions/XIRJSFQ0/DungeonsArise-1.21.1-2.1.68-release.jar",
-    "sha512": "cf87e06c8a49c9147fac2cf4d218d0e0eb56bb75819ab85f84ed7ae775bb3e259e2ebd5c423696d4d9026f6a69698babf5e7c82c74e480fbbf107359ef30a97e"
-  },
-  "regions-unexplored": {
-    "url": "https://cdn.modrinth.com/data/Tkikq67H/versions/M9SMxdTX/regions-unexplored-0.6.3-neoforge-21.1.jar",
-    "sha512": "744b7c37cfc7613c0c5f8507a309f61adcb117ab4ac1c572ea7b167fa7bc64d6ab0096ef7a1f0be7d33c0614cf01f76b88f25cf35936040938930c82c8f42501"
-  },
-  "natures-spirit": {
-    "url": "https://cdn.modrinth.com/data/WBvnqHfV/versions/s7iUNnAb/natures_spirit-neoforge-1.21.1-2.4.3.jar",
-    "sha512": "a706453ec9d2e5a2ceef2691ee8b0050859932063444d7ae1a6903a2f2dd29569e98a53c62f9e70a356f3cd06bd98e53fa105ad6bc263864dd2cd121adde3468"
+  "lithosphere": {
+    "url": "https://cdn.modrinth.com/data/iv9jp2k9/versions/U5WCfdKO/lithosphere-1.9.jar",
+    "sha512": "7dc6b4d03091c63dcaf238948120236c72c67167516ae0148c31d371e7d8776c6e62da5e6e8549397b20f78c39f8a4f4c77057eecf4bf135c1bf8da574b0444a",
+    "id": "mr_lithosphere"
   },
   "lithostitched": {
     "url": "https://cdn.modrinth.com/data/XaDC71GB/versions/cZu4cHY3/lithostitched-1.8.1-neoforge-21.1.jar",
-    "sha512": "6c02b8b269269d5aa84cb03bf824a1b5d52838e806c2fec8727eb4049925592dac9bb65c996858751fbb722f22ac59c4be09860e1f01e8f7b97c95be3faf7a57"
+    "sha512": "6c02b8b269269d5aa84cb03bf824a1b5d52838e806c2fec8727eb4049925592dac9bb65c996858751fbb722f22ac59c4be09860e1f01e8f7b97c95be3faf7a57",
+    "id": "lithostitched"
+  },
+  "natures-spirit": {
+    "url": "https://cdn.modrinth.com/data/WBvnqHfV/versions/s7iUNnAb/natures_spirit-neoforge-1.21.1-2.4.3.jar",
+    "sha512": "a706453ec9d2e5a2ceef2691ee8b0050859932063444d7ae1a6903a2f2dd29569e98a53c62f9e70a356f3cd06bd98e53fa105ad6bc263864dd2cd121adde3468",
+    "id": "natures_spirit"
+  },
+  "oh-the-biomes-weve-gone": {
+    "url": "https://cdn.modrinth.com/data/NTi7d3Xc/versions/KD7SHi1E/Oh-The-Biomes-Weve-Gone-NeoForge-2.7.0.jar",
+    "sha512": "04e322d25500287bcc5fb71fa1ebe8f50fab9afa4ba3040520c43ee15565d87ae32b2cd1ab49a0725233bc2b8351cf08e5ba7a2673e3da978b0d5cac08b6eaae",
+    "id": "biomeswevegone"
+  },
+  "oh-the-trees-youll-grow": {
+    "url": "https://cdn.modrinth.com/data/g8NOG5OR/versions/7zqZzoiq/Oh-The-Trees-Youll-Grow-neoforge-1.21.1-5.3.6.jar",
+    "sha512": "ac733a77ded66c847948cae570cff178f8c1b7401983041405021044b2494c430f53b5518a5c7645565a5c612e5bed2f9e944c2681522a3261c53844fc435605",
+    "id": "ohthetreesyoullgrow"
+  },
+  "platform": {
+    "url": "https://cdn.modrinth.com/data/i6fiqm5y/versions/rh4p4ixM/Platform-neoforge-1.21.1-1.4.2.jar",
+    "sha512": "24f9640cc830ffc9b921f89187aaa2ee41aeb9949b36a9ab11b94313c9f4eebb94e5aa7ee3089237f677d3c72aa860bb2bf332c900030c8f7dd5bbcc25ece73a",
+    "id": "platform"
+  },
+  "puzzles-lib": {
+    "url": "https://cdn.modrinth.com/data/QAGBst4M/versions/kmN5PWk9/puzzleslib-v21.1.66-mc1.21.1%2Bneoforge.jar",
+    "sha512": "d265016586d39d7e0ac63b064fcad6fd64df79ce885ae81aa1d7a51ba32b4c6849c4b3021b563667eb392599512fe193adfa52b40d99a101ab411dd0b5c5d484",
+    "id": "puzzleslib"
+  },
+  "regions-unexplored": {
+    "url": "https://cdn.modrinth.com/data/Tkikq67H/versions/M9SMxdTX/regions-unexplored-0.6.3-neoforge-21.1.jar",
+    "sha512": "744b7c37cfc7613c0c5f8507a309f61adcb117ab4ac1c572ea7b167fa7bc64d6ab0096ef7a1f0be7d33c0614cf01f76b88f25cf35936040938930c82c8f42501",
+    "id": "regions_unexplored"
+  },
+  "river-redux": {
+    "url": "https://cdn.modrinth.com/data/dhhdnacC/versions/lTnkHZOv/riverredux-forge-0.4.0.jar",
+    "sha512": "641e13575c581a3969d4c1cfc819ac5cdeacf46e5a039a803060fedefd2ac0b8defe24313a7e79b50e28b51e0348928797567c933dce5e71312f10dec7afaf1a",
+    "id": "riverredux"
+  },
+  "structory": {
+    "url": "https://cdn.modrinth.com/data/aKCwCJlY/versions/TUbwu7eG/Structory_26.2_v1.3.7.jar",
+    "sha512": "4178a15f32f6ed3d59a7eb2222a8e3f539efd7b54d8ffb790cbf1dfe5c54c6ce6ec33220e148424109c6360c4c6f081b9fbebfe74745fe3c8f05619a06ccb9ec",
+    "id": "structory"
+  },
+  "structory-towers": {
+    "url": "https://cdn.modrinth.com/data/j3FONRYr/versions/lefqbuOP/Structory_Towers_1.21.x_v1.0.15.jar",
+    "sha512": "4068a07e0b6b21da6f77b65ac731e01c920f0269830c5bdf4b27b5d8f5a384f170781123feaed83aff05fcd94738aa6e8c29ef1d01c2c9c5cc87c3b4ac52903a",
+    "id": "structory_towers"
+  },
+  "tectonic": {
+    "url": "https://cdn.modrinth.com/data/lWDHr9jE/versions/n4iyW7aB/tectonic-3.0.28-neoforge-21.1.jar",
+    "sha512": "e07b9cb54f078b7bf74c925c5cebd6643f0b4c210b8f94474e68659b69468ece7d61432f70eafe7abaa1dfa798e4638aad297987c121dc127588c2623b7f7a81",
+    "id": "tectonic"
+  },
+  "terrablender": {
+    "url": "https://cdn.modrinth.com/data/kkmrDlKT/versions/6e8GCrLb/TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
+    "sha512": "9d4b2a1be5139c0fb2fad92ed21805b17d9e83b6ea48e637e018bb14063c1823a206390755dbfe8d025c20fd62ac11cdd84db53ddb956dabaeda01bff57bac50",
+    "id": "terrablender"
+  },
+  "terralith": {
+    "url": "https://cdn.modrinth.com/data/8oi3bsk5/versions/IY93YaEe/Terralith_1.21.1_v2.6.2_Neoforge.jar",
+    "sha512": "35298f1682567f63dc16658b04cee5498b30819f1c05f9712b4480d7f5eb17059db3b13ab14f81a05fe257149d11ced2cce2030d3727c1747edd8657c53e2a85",
+    "id": "terralith"
+  },
+  "towns-and-towers": {
+    "url": "https://cdn.modrinth.com/data/DjLobEOy/versions/DZxwgj6V/t_and_t-fabric-neoforge-1.13.11.jar",
+    "sha512": "7464b1556250ceee25b4b531e07f65568c98a9d26f97232c1f6016be63ff243891de8283e072981deb968ea7d8b83bdc1579ee842b6b792446f4c26a43af4b62",
+    "id": "t_and_t"
+  },
+  "underground-rivers": {
+    "url": "https://cdn.modrinth.com/data/Y7J94SaP/versions/agetvDe3/underground-rivers-1.0.3-neoforge-21.1.jar",
+    "sha512": "15042c2b05e685e36c6b9063d79158a7fc484d2fd98a67ed09d910aad5e073894860ea5556fb474a2d85354d961ea40ad0badccbd6948248c8b42b93a9c69671",
+    "id": "underground_rivers"
+  },
+  "vanillabackport": {
+    "url": "https://cdn.modrinth.com/data/6xwxDTgf/versions/mGS7BxD4/VanillaBackport-neoforge-1.21.1-1.2.2.jar",
+    "sha512": "89b0fbe66fb26cbc74d8ba55d2e6c76ea9652a0812582a955b1f32604a1d033f2be59f06df7cd4232520b8edba6074ac724525136d5ceaa1cfce88a53ab7d9a0",
+    "id": "vanillabackport"
+  },
+  "wda": {
+    "url": "https://cdn.modrinth.com/data/8DfbfASn/versions/XIRJSFQ0/DungeonsArise-1.21.1-2.1.68-release.jar",
+    "sha512": "cf87e06c8a49c9147fac2cf4d218d0e0eb56bb75819ab85f84ed7ae775bb3e259e2ebd5c423696d4d9026f6a69698babf5e7c82c74e480fbbf107359ef30a97e",
+    "id": "dungeons_arise"
+  },
+  "wwoo": {
+    "url": "https://cdn.modrinth.com/data/II7t6llZ/versions/sU7oaRZv/wwoo-neoforge-2.6.7.jar",
+    "sha512": "25fbb4ba43b4031bf6b17788b95ad1374b5bd512a450c2391b4adcaba726804c43e6f91b1a2139ff2af9ae473d3ae990c4b386c52280e0a2330034f5f1b08572",
+    "id": "wwoo"
+  },
+  "yungs-api": {
+    "url": "https://cdn.modrinth.com/data/Ua7DFN59/versions/2prKITKh/YungsApi-1.21.1-NeoForge-5.1.9.jar",
+    "sha512": "7e3cf0b429e8a1c51dca094c2d8eabf12245bb42cbcd8b6e3e54959f931bef93201b81a08d200b417059aaa438e8eb445c3978a09568597bfb588199b7775967",
+    "id": "yungsapi"
+  },
+  "yungs-better-desert-temples": {
+    "url": "https://cdn.modrinth.com/data/XNlO7sBv/versions/GQ9iNWkI/YungsBetterDesertTemples-1.21.1-NeoForge-4.1.5.jar",
+    "sha512": "6454c955f75f66104810e967a59ae032ddf1ccc5a854346af6bfba6e44cd456e755cd8feb1e0968be4e9132ea6c5d1cb2126fe5e85d3eb18c8d3ea3c81ffdf9a",
+    "id": "betterdeserttemples"
+  },
+  "yungs-better-dungeons": {
+    "url": "https://cdn.modrinth.com/data/o1C1Dkj5/versions/D6aZn0Em/YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
+    "sha512": "40513bacd13fa9860abcab507b1fc09dc51649af4b615ce466e0ec361557f02d35e6e44bea1cc17cb4120805f862aad01394eb185f46611e7be63dfd97f272df",
+    "id": "betterdungeons"
+  },
+  "yungs-better-mineshafts": {
+    "url": "https://cdn.modrinth.com/data/HjmxVlSr/versions/Go3nbneL/YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
+    "sha512": "8b01b386f53feeaa55f0c62697578b82e00501e45e428b2a68df6bda34efb6a4b3b4e3582abf13fe767ebcb61aef9368186f53c03999958bef38f31c41a7f8b2",
+    "id": "bettermineshafts"
+  },
+  "yungs-better-ocean-monuments": {
+    "url": "https://cdn.modrinth.com/data/3dT9sgt4/versions/yFjEcj2g/YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar",
+    "sha512": "77c864da36f1d2173e6460dc335996893a804954b8a5c274173fc95dfdbf437e80d9dce32f6060306a662fc35322566eecf5dfe24e2d3fab79bf7e0ff9fa4db6",
+    "id": "betteroceanmonuments"
+  },
+  "yungs-better-witch-huts": {
+    "url": "https://cdn.modrinth.com/data/t5FRdP87/versions/AvedwcIe/YungsBetterWitchHuts-1.21.1-NeoForge-4.1.1.jar",
+    "sha512": "9baa8a1f36a2a36efc3df58ab9347fd9f326b551ad78e3f600ed9d68862c619752ac0770804807efb15a46fcb4d9f6e2baf6a11f622d3ebb6c865662f6c7bcfd",
+    "id": "betterwitchhuts"
+  },
+  "yungs-bridges": {
+    "url": "https://cdn.modrinth.com/data/Ht4BfYp6/versions/urkCzBf6/YungsBridges-1.21.1-NeoForge-5.1.1.jar",
+    "sha512": "20b07ae4c08974980f976bcae32f18ccb885745d6cd50d4a5d0156eb5c51c29e49f8b2bf7dc2ae160d39b62f2332513bd9850efc5cba13697e36a2ac2848bc3b",
+    "id": "yungsbridges"
+  },
+  "yungs-cave-biomes": {
+    "url": "https://cdn.modrinth.com/data/cs7iGVq1/versions/HYGqXWqQ/YungsCaveBiomes-1.21.1-NeoForge-3.1.1.jar",
+    "sha512": "9e88b5109e06c791f27c23df16ebd2c535b5b27cf9b748ee6a439dccf3e560d32110b81ace5ea7dcca2992394b439223c20e4f2688e80e263efa103e2b154024",
+    "id": "yungscavebiomes"
+  },
+  "yungs-extras": {
+    "url": "https://cdn.modrinth.com/data/ZYgyPyfq/versions/N2EpMhR7/YungsExtras-1.21.1-NeoForge-5.1.1.jar",
+    "sha512": "d4ef831a034977abdcaec40a7662adbc37c32cf141c68245250da501f6ada2ce193c5351166fbcf2ffb1c452b60bfca8ac578963332aa4a1b523e43912b8cb8c",
+    "id": "yungsextras"
   }
 }

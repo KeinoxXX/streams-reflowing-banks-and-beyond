@@ -1,0 +1,22 @@
+{
+  "biomes": [
+    "biomeswevegone:dacite_shore",
+    "biomeswevegone:rainbow_beach",
+    "biomeswevegone:pale_bog",
+    "natures_spirit:dunes_river"
+  ],
+  "surface": "streamsreflowing:surface",
+  "subsurface": "streamsreflowing:chameleon",
+  "sediment": [
+    {
+      "block": "streamsreflowing:surface",
+      "weight": 4
+    },
+    {
+      "block": "streamsreflowing:chameleon",
+      "weight": 1
+    }
+  ],
+  "sediment_cover": 0.7,
+  "mobility": 0.34
+}

@@ -8,7 +8,7 @@ version="${modVersion}"
 displayName="Streams Reflowing: Banks & Beyond"
 logoFile="srfixes.png"
 logoBlur=false
-description='''Unofficial fixes for Streams Reflowing 3.0.0-pre218 through pre358. Syncs pool, fishing and airship rules for the current server session. Includes optional riverbank and cave biome integrations.'''
+description='''Unofficial fixes for Streams Reflowing 3.0.0-pre218 through pre${streamsMaxPre}. Syncs pool, fishing and airship rules for the current server session. Includes optional riverbank and cave biome integrations.'''
 
 [[dependencies.srfixes]]
 modId="minecraft"
@@ -27,14 +27,14 @@ side="BOTH"
 [[dependencies.srfixes]]
 modId="reflowing"
 type="required"
-versionRange="[3.0.0-pre218,3.0.0-pre358]"
+versionRange="[3.0.0-pre218,3.0.0-pre${streamsMaxPre}]"
 ordering="AFTER"
 side="BOTH"
 
 [[dependencies.srfixes]]
 modId="streamsreflowing"
 type="required"
-versionRange="[3.0.0-pre218,3.0.0-pre358]"
+versionRange="[3.0.0-pre218,3.0.0-pre${streamsMaxPre}]"
 ordering="AFTER"
 side="BOTH"
 

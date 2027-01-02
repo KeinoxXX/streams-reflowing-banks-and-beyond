@@ -2,7 +2,6 @@ package dev.keinox.srfixes;
 
 import com.mojang.authlib.GameProfile;
 import java.lang.reflect.Field;
-import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -51,10 +50,16 @@ final class FishingTests {
         } catch (ReflectiveOperationException ex) {
             throw new IllegalStateException("Could not simulate a fishing bite", ex);
         }
+        // Building the test area in normal terrain can leave drops from displaced blocks.
+        // Count only entities created during this synchronous retrieve, including any duplicates.
+        var existingItems = test.getEntities(EntityType.ITEM);
+        var existingXp = test.getEntities(EntityType.EXPERIENCE_ORB);
         test.assertTrue(hook.retrieve(rod) == 1, "Expected a successful catch");
-        List<ItemEntity> items = test.getEntities(EntityType.ITEM);
+        var items = test.getEntities(EntityType.ITEM).stream().filter(e -> !existingItems.contains(e)).toList();
+        var xp = test.getEntities(EntityType.EXPERIENCE_ORB).stream().filter(e -> !existingXp.contains(e)).count();
         test.assertTrue(items.size() == 1, "Expected one fishing drop, found " + items.size());
-        test.assertTrue(test.getEntities(EntityType.EXPERIENCE_ORB).size() == 1, "Missing fishing XP");
+        test.assertTrue(xp == 1, "Expected one fishing XP orb, found " + xp);
+        System.out.println("SRFIXES fishing existing=" + existingItems.size() + " caught=" + items.size() + " xp=" + xp);
         ItemEntity caught = items.getFirst();
         test.assertTrue(caught.getY() == source.getY() + 1.0, "Catch spawned in the current");
         test.assertTrue(Math.abs(caught.getDeltaMovement().x + 0.4) < 1.0e-6,

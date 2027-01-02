@@ -1,7 +1,8 @@
 {
   "biomes": [
     "natures_spirit:red_sandy_river",
-    "natures_spirit:red_beach"
+    "natures_spirit:red_beach",
+    "natures_spirit:scorched_dunes"
   ],
   "surface": "streamsreflowing:surface",
   "subsurface": "streamsreflowing:chameleon",
@@ -20,5 +21,8 @@
     }
   ],
   "sediment_cover": 0.68,
-  "mobility": 0.44
+  "mobility": 0.44,
+  "spray": {
+    "amount": 0
+  }
 }

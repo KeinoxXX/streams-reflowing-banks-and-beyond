@@ -12,7 +12,8 @@ import net.minecraft.world.phys.Vec3;
 /** Only inspect loaded chunks. Recheck walls on each query so breaking one restores flow immediately. */
 public final class EnclosedWater {
     private static final int MAX_SIDE = 5;
-    private static final Direction[] SIDES = {Direction.WEST, Direction.EAST, Direction.NORTH, Direction.SOUTH};
+    // Faces of the neighbouring blocks, looking inward towards the water.
+    private static final Direction[] FACES = {Direction.EAST, Direction.WEST, Direction.SOUTH, Direction.NORTH};
 
     private EnclosedWater() {}
 
@@ -53,9 +54,10 @@ public final class EnclosedWater {
         var source = level.getChunkSource();
         LevelChunk home = source.getChunkNow(cx, cz);
         if (home == null) return false;
+        if (!home.getFluidState(x, y + 1, z).isEmpty() || !home.getFluidState(x, y - 1, z).isEmpty()) return false;
         BlockState center = home.getBlockState(pos);
         if (!center.is(Blocks.WATER) || !center.getFluidState().is(Fluids.WATER)) return false;
-        if (!home.getFluidState(x, y + 1, z).isEmpty()) return false;
+        if (MAX_SIDE == 5 && tooWide(home, x, y, z)) return false;
         Scratch scratch = SCRATCH.get();
         // Another mod's block hooks can themselves query flow on this thread.
         if (scratch.busy) scratch = new Scratch();
@@ -68,24 +70,20 @@ public final class EnclosedWater {
         }
     }
 
-    // All four immediate neighbours are sources. Six wet cells in a line
-    // through the centre cannot fit in a five-wide pool with dry walls.
-    // Probe three cells towards the chunk centre and two the other way.
-    // If the opposite neighbour is unavailable, try the other axis.
-    private static boolean tooWide(LevelChunk home, LevelChunk acrossX, LevelChunk acrossZ,
-                                   int x, int y, int z) {
-        int dx = (x & 8) == 0 ? 1 : -1;
-        int dz = 0;
-        LevelChunk other = ((x - 2 * dx) >> 4) == (x >> 4) ? home : acrossX;
-        if (other == null) {
-            dx = 0;
-            dz = (z & 8) == 0 ? 1 : -1;
-            other = ((z - 2 * dz) >> 4) == (z >> 4) ? home : acrossZ;
-            if (other == null) return false;
+    // A solid wall must be dry. Six wet blocks through this source rule
+    // out an enclosed pool. Probe towards the chunk centre and stay in
+    // this loaded chunk, shifting the row inwards near either edge.
+    private static boolean tooWide(LevelChunk home, int x, int y, int z) {
+        int local = x & 15;
+        int dx = local < 8 ? 1 : -1;
+        int back = Math.min(2, Math.min(local, 15 - local));
+        for (int step = 1; step <= MAX_SIDE - back; step++) {
+            if (home.getFluidState(x + dx * step, y, z).isEmpty()) return false;
         }
-        return !home.getFluidState(x + 3 * dx, y, z + 3 * dz).isEmpty()
-                && !home.getFluidState(x + 2 * dx, y, z + 2 * dz).isEmpty()
-                && !other.getFluidState(x - 2 * dx, y, z - 2 * dz).isEmpty();
+        for (int step = 1; step <= back; step++) {
+            if (home.getFluidState(x - dx * step, y, z).isEmpty()) return false;
+        }
+        return true;
     }
 
     private static boolean scan(Level level, LevelChunk home, int x, int y, int z,
@@ -102,8 +100,8 @@ public final class EnclosedWater {
         int minX = x, maxX = x, minZ = z, maxZ = z;
         for (int i = 0; i < size; i += 2) {
             int px = pending[i], pz = pending[i + 1];
-            for (Direction side : SIDES) {
-                int nx = px + side.getStepX(), nz = pz + side.getStepZ();
+            for (Direction face : FACES) {
+                int nx = px - face.getStepX(), nz = pz - face.getStepZ();
                 long bit = cellBit(nx, nz);
                 if ((seen & bit) != 0) continue;
 
@@ -126,7 +124,7 @@ public final class EnclosedWater {
                 BlockState state = chunk.getBlockState(cursor);
                 if (!state.is(Blocks.WATER)) {
                     // A corner block can seal one face but leave the other side open.
-                    if (!solid(state, level, cursor, side.getOpposite())) return false;
+                    if (!solid(state, level, cursor, face)) return false;
                     continue;
                 }
                 if (!state.getFluidState().is(Fluids.WATER)) return false;
@@ -141,8 +139,6 @@ public final class EnclosedWater {
                 pending[size++] = nx;
                 pending[size++] = nz;
             }
-            if (i == 0 && size == 2 * (1 + SIDES.length) && MAX_SIDE == 5
-                    && tooWide(home, acrossX, acrossZ, x, y, z)) return false;
         }
         return true;
     }

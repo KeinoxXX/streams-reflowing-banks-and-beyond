@@ -1,0 +1,21 @@
+{
+  "redux": ["river-redux", "terrablender"],
+  "climate": ["climate-rivers", "puzzles-lib", "terrablender"],
+  "tectonic": ["tectonic", "lithostitched"],
+  "terralith": ["terralith", "lithostitched"],
+  "byg": ["oh-the-biomes-weve-gone", "oh-the-trees-youll-grow", "geckolib", "corgilib", "terrablender"],
+  "wythers": ["expanded-ecosphere", "cristel-lib", "cloth-config"],
+  "backport": ["vanillabackport", "platform"],
+  "clifftree": ["clifftree", "vanillabackport", "platform", "lithostitched"],
+  "yungs": ["yungs-api", "yungs-cave-biomes", "geckolib", "terrablender", "yungs-bridges", "yungs-better-dungeons", "yungs-better-mineshafts", "yungs-better-desert-temples", "yungs-better-witch-huts", "yungs-better-ocean-monuments", "yungs-extras"],
+  "structures": ["towns-and-towers", "cristel-lib", "cloth-config", "dungeons-and-taverns", "structory", "structory-towers", "explorify", "geophilic"],
+  "wwoo": ["wwoo", "cristel-lib", "cloth-config"],
+  "lithosphere": ["lithosphere", "lithostitched"],
+  "underground": ["underground-rivers", "lithostitched"],
+  "continents": ["continents"],
+  "freeterraforged": ["freeterraforged"],
+  "bop": ["biomes-o-plenty", "terrablender", "glitchcore"],
+  "regions": ["regions-unexplored", "lithostitched"],
+  "nature": ["natures-spirit", "lithostitched"],
+  "wda": ["wda"]
+}

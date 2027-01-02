@@ -1,0 +1,35 @@
+{
+  "biomes": [
+    "climaterivers:warm_river",
+    "climaterivers:lukewarm_river",
+    "riverredux:sandy_river",
+    "riverredux:tropical_river",
+    "terralith:warm_river",
+    "regions_unexplored:tropical_river",
+    "natures_spirit:sandy_river",
+    "clifftree:warm_river",
+    "clifftree:tropical_beach",
+    "wythers:desert_river",
+    "wythers:deep_desert_river",
+    "wythers:desert_beach",
+    "wythers:tropical_beach"
+  ],
+  "surface": "streamsreflowing:surface",
+  "subsurface": "streamsreflowing:chameleon",
+  "sediment": [
+    {
+      "block": "minecraft:sand",
+      "weight": 6
+    },
+    {
+      "block": "streamsreflowing:surface",
+      "weight": 3
+    },
+    {
+      "block": "minecraft:sandstone",
+      "weight": 1
+    }
+  ],
+  "sediment_cover": 0.66,
+  "mobility": 0.42
+}
